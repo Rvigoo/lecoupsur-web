@@ -1,0 +1,7 @@
+# Revue
+
+Les grilles simulées sont traitées dans la page. Les fichiers d’historique, les secrets et les traitements privés sont exclus du dépôt. Le service worker limite son stockage à l’écran hors connexion et à une icône. Les statistiques avancées dépendent des droits appliqués par les services du site.
+
+## Historique des gains et droits d’auteur
+
+Les droits réservés concernent les créations protégées du site, sous réserve des exceptions légales et des droits de tiers. Les résultats restent consultables et les grilles personnelles copiables. Le lien du pied de page pointe vers une présentation publique.

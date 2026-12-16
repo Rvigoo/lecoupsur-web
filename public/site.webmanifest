@@ -1,0 +1,48 @@
+{
+  "id": "/",
+  "name": "Le Coup Sûr",
+  "short_name": "Le Coup Sûr",
+  "lang": "fr",
+  "dir": "ltr",
+  "description": "Quinté+, football, résultats et simulations de loterie en France.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#09131f",
+  "theme_color": "#09131f",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Amigo et simulateur",
+      "short_name": "Amigo",
+      "url": "/amigo"
+    },
+    {
+      "name": "Keno du soir",
+      "short_name": "Keno",
+      "url": "/keno"
+    },
+    {
+      "name": "Quinté+ du jour",
+      "short_name": "Turf",
+      "url": "/turf"
+    }
+  ]
+}

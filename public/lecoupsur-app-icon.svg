@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="256" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#14326B"/>
+      <stop offset="100%" stop-color="#081633"/>
+    </linearGradient>
+    <linearGradient id="tlGrad" x1="36" y1="36" x2="140" y2="140" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="55%" stop-color="#22D3EE"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+    <linearGradient id="brGrad" x1="116" y1="116" x2="220" y2="220" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#34D399"/>
+      <stop offset="55%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+    <linearGradient id="coreGrad" x1="88" y1="88" x2="168" y2="168" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FDE047"/>
+      <stop offset="50%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#D97706"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="56" fill="url(#bg)"/>
+  <rect x="6" y="6" width="244" height="244" rx="50" fill="none" stroke="rgba(56,189,248,0.28)" stroke-width="3"/>
+  <g transform="translate(128,128) scale(0.84) translate(-128,-128)">
+    <polygon fill="url(#tlGrad)" points="36,36 140,36 140,72 72,72 72,140 36,140"/>
+    <polygon fill="url(#brGrad)" points="220,220 116,220 116,184 184,184 184,116 220,116"/>
+    <polygon fill="url(#coreGrad)" points="128,88 168,128 128,168 88,128"/>
+  </g>
+</svg>

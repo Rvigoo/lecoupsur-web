@@ -1,0 +1,72 @@
+.install-guide {display:grid;max-width:920px;margin:auto;gap:18px;padding:clamp(14px,4vw,36px) 14px 60px;grid-template-columns:minmax(0,1fr)}
+.install-guide section {padding:clamp(19px,4vw,42px)}
+.install-lead {background:radial-gradient(90% 135% at 100% 0%,#17403f,transparent),#101e31}
+.install-lead h1 {font-size:clamp(1.9rem,5vw,3rem);line-height:1.13;font-weight:800;letter-spacing:-.05em;max-width:20ch;text-wrap:balance}
+.install-lead p:not(.amigo-eyebrow) {color:#ceddeb;margin-top:16px;line-height:1.66;max-width:60ch}
+.install-lead .draw-button {margin-top:22px}
+.install-steps .game-nav {display:flex;flex-wrap:wrap;margin-top:20px;gap:8px}
+.install-steps .game-nav button {display:flex;align-items:center;justify-content:center;flex:1 0 auto;min-height:44px;gap:6px;padding:8px 12px}
+.install-steps ol {margin:14px 0 0;display:grid;gap:13px}
+.install-steps li {display:flex;align-items:baseline;color:#d9e7f2;gap:12px;line-height:1.6}
+.install-steps li span {background:#163636;color:#7bf4db;font-size:.86rem;font-weight:800;line-height:28px;text-align:center;flex:0 0 28px;border-radius:50%}
+
+.amigo-filter {width:min(100%,410px);grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) auto;align-items:center}
+.amigo-filter input[type=date] {color-scheme:dark;min-inline-size:0;padding:0 7px;font-size:.88rem}
+.amigo-filter .draw-button {padding-inline:12px}
+.amigo-filter .draw-button:disabled {opacity:.55;cursor:default}
+.archive-summary,.archive-help {color:#b2c7dc;font-size:.8rem;line-height:1.55;margin-bottom:16px}
+.archive-summary {display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border:1px solid #26434c;background:#0d252f;border-radius:12px;padding:12px}
+@media(max-width:500px){
+  .amigo-filter {grid-template-columns:minmax(0,1fr) auto}
+  .amigo-filter label {grid-column:1/-1}
+  .amigo-filter input[type=date] {font-size:1rem}
+  .amigo-filter .draw-button {padding-inline:18px}
+}
+
+.lcs-rights-link {display:block;color:#e3edf6;line-height:1.55;font-size:.81rem;font-weight:700;max-width:36ch;overflow-wrap:anywhere}
+.lcs-rights-link span {display:block;color:#b8cbdc;font-size:.75rem;font-weight:500;margin-top:3px}
+.lcs-rights-link:is(:hover,:focus-visible) {color:#81ffdc;text-decoration:underline}
+.main-race .race-photo, .home-pass h2, .home-pass p, .home-quick h3, .home-quick p {-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
+
+.github-footer {display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;background:#152234;color:white;border:1px solid #3b506b;border-radius:12px;padding:8px 13px;font-size:.81rem;font-weight:700}
+.github-footer:hover,.github-footer:focus-visible {background:#22354b;border-color:#70e1d0}
+.history-grid {background:#0d202f;border:1px solid #2a4758;border-radius:14px;padding:14px 16px;margin-bottom:16px;min-width:0}
+.history-grid-head,.gain-status {display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.history-grid h3 {font-size:1rem;font-weight:800;letter-spacing:-.02em;color:white}
+.history-grid p,.gain-status {color:#b9cddd;font-size:.8rem;line-height:1.55}
+.history-grid-head p {margin-top:5px}
+.history-grid-head .draw-button {color:#9af7df;border-color:#37706b;background:#113a3b}
+.history-grid-head .draw-button[aria-expanded=true] svg {transform:rotate(180deg)}
+.history-picks {margin:16px auto 10px;max-width:570px}
+.history-picks button[aria-pressed=true] {color:#071821;background:#69efd3;box-shadow:inset 0 0 0 2px #adffee}
+.history-picks button:disabled {opacity:.48;cursor:default}
+.history-reset,.gain-status button {color:#8eebdf;text-decoration:underline;text-underline-offset:3px;font-size:.8rem;font-weight:700;min-height:44px;cursor:pointer}
+.gain-filters {margin:14px 0 6px;padding-top:12px;border-top:1px solid #2c4354;min-width:0}
+.gain-controls {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:8px}
+.gain-controls label {display:grid;min-width:0;gap:6px;color:#c1d9e7;font-size:.79rem;font-weight:700}
+.gain-controls select,.gain-controls input {min-width:0;max-width:100%;width:100%;font-size:1rem;height:46px;color:#f1f8ff;background:#081525;border:1px solid #3b5267;border-radius:10px;padding:0 10px;cursor:pointer}
+.gain-controls input {cursor:text}
+.gain-tiers {display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:6px 0}
+.gain-tiers button {border-radius:11px;min-height:44px;padding:8px 12px;border:1px solid #425b71;background:#162739;font-size:.85rem;font-weight:700;cursor:pointer}
+.gain-tiers button[aria-pressed=true] {background:#7aebd2;border-color:#bdfbee;color:#062428}
+.gain-status {min-height:33px;gap:2px 14px}
+.history-total b {color:#ecfffa;white-space:nowrap}
+.history-grid .history-total {margin:4px 0 6px}
+.history-prize {display:flex;min-width:0;flex-direction:column;gap:2px;color:#d9ecf6;font-size:.83rem}
+.history-prize strong {color:#82efd6;font-weight:800;font-size:.95rem;white-space:nowrap}
+.history-prize small {font-size:.77rem;color:#c4d2e0}
+.amigo-dot.matched {outline:2px solid #70fbd5;outline-offset:1px;box-shadow:inset 0 0 0 1px #0e2531}
+.gain-filters :is(button,input,select):focus-visible,.history-grid button:focus-visible,.github-footer:focus-visible {outline:3px solid #8ceadc;outline-offset:2px}
+@media(min-width:1000px){.amigo-entry[data-gain] {grid-template-columns:minmax(123px,.7fr) minmax(320px,2fr) minmax(270px,1fr);gap:18px}}
+@media(max-width:570px){
+ .history-grid {padding:12px}
+ .gain-controls {grid-template-columns:minmax(0,1fr)}
+ .history-picks {gap:4px}
+ .history-picks button {padding:0;font-size:.8rem;min-width:0}
+ .history-grid-head .draw-button {padding-inline:10px}
+ .history-grid-head>div:last-child {width:100%;justify-content:space-between}
+ .history-grid-head>div:last-child .draw-button {flex:1}
+ .gain-status button {min-height:40px}
+ .amigo-action:has(.history-prize) {flex-wrap:wrap}
+ .amigo-dot.matched {outline:1.5px solid #94ffe3;outline-offset:0}
+}
