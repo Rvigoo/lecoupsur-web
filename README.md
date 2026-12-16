@@ -1,21 +1,70 @@
+![Le Coup Sûr — Football, Turf, Loto Foot et loteries](./docs/lecoupsur.svg)
+
 # Le Coup Sûr
 
-© 2026 Le Coup Sûr · Tous droits réservés. La réutilisation des créations protégées nécessite une autorisation, sous réserve des exceptions applicables. [Conditions de réutilisation](./LICENSE).
+[**Ouvrir le site**](https://lecoupsur.com/) · [Voir la démonstration](https://lecoupsur.com/demo) · [Installer sur mobile](https://lecoupsur.com/app) · [Mon compte](https://lecoupsur.com/client)
 
-Interface web Next.js, React et TypeScript pour les courses, le football, les résultats des loteries et les simulations Amigo. L’illustration d’accueil est fournie en WebP.
+Suivez les rencontres sportives et les courses du jour, préparez une grille Loto Foot ou comparez vos numéros aux tirages publiés.
 
-## Construction
+## Code source du site web
 
-Utiliser Node.js 24 et npm. Exécuter `npm ci`, puis `npm run build` et `npm start`.
+Les 18 pages de l’interface sont disponibles sous [src/app](./src/app). Les composants partagés se trouvent dans [src/components](./src/components). Le projet utilise Next.js, React, TypeScript et Tailwind CSS.
 
-## Périmètre du dépôt
+[Installation et configuration](./docs/developpement.md) · [Navigation et composants](./docs/developpement.md#organisation-des-sources) · [Guide du site](./docs/guide.md) · [Droits de réutilisation](./LICENSE)
 
-Le dépôt contient uniquement l’interface et ses ressources publiques. Les écrans appellent les services du site sur la même origine. Le serveur, les données des membres, les archives des jeux, les clés, les identifiants publicitaires et l’administration sont exclus. Un hébergement sans ces services peut afficher l’interface, mais les résultats, la connexion et les abonnements nécessitent leurs services respectifs.
+| Domaine | Code source |
+| --- | --- |
+| Sports | [Football et multisports](./src/app/foot/page.tsx) · [Turf et Quinté+](./src/app/turf/page.tsx) · [Loto Foot](./src/app/lotofoot/page.tsx) |
+| Direct et communauté | [Salon Live](./src/app/live/page.tsx) · [Arène Pronos](./src/app/arene/page.tsx) |
+| Loteries | [Loto](./src/app/loto/page.tsx) · [EuroMillions](./src/app/euromillions/page.tsx) · [Keno](./src/app/keno/page.tsx) · [Amigo](./src/app/amigo/page.tsx) |
+| Espace membre | [Compte](./src/app/client/page.tsx) · [Abonnements](./src/app/tarifs/page.tsx) · [Assistance](./src/app/support/page.tsx) |
+| Découverte | [Accueil](./src/app/page.tsx) · [Installation](./src/app/app/page.tsx) · [Démonstration](./src/app/demo/page.tsx) |
+| Informations | [Mentions légales](./src/app/mentions-legales/page.tsx) · [Conditions de vente](./src/app/cgv/page.tsx) · [Confidentialité](./src/app/confidentialite/page.tsx) |
 
-Le lecteur de démonstration utilise la vidéo publique hébergée sur le site. Les mentions légales renvoient à leur version publiée.
+### Démarrage
 
-Les paramètres publics d’authentification, de contrôle de formulaire et de publicité sont fournis par la plateforme d’hébergement. Aucune valeur privée ne doit être placée dans une variable accessible au navigateur.
+Avec Node.js 24 et npm, exécutez les commandes suivantes à la racine du dépôt.
 
-## Simulations
+```sh
+npm ci
+npm run typecheck
+npm run build
+npm start
+```
 
-Les sept numéros sont comparés aux tirages publiés. Le barème de base utilise 2 € par tirage et ne tient pas compte des plafonds ni des opérations spéciales. Le tirage utilisé pour choisir les numéros est affiché hors bilan par défaut. Les résultats passés ne prédisent aucun gain.
+L’interface se compile sans identifiant. Les flux de résultats, l’authentification, les abonnements et les opérations sur les comptes dépendent des services de l’hébergement. Le code de ces services, les données des membres et les archives de tirages sont exclus du dépôt.
+
+## Football, courses et direct
+
+| Rubrique | Ce que vous pouvez faire |
+| --- | --- |
+| [Football et autres sports](https://lecoupsur.com/foot) | Chercher une équipe, filtrer les matchs par jour ou par ligue, suivre les rencontres en direct et consulter les confrontations. |
+| [Turf et Quinté+](https://lecoupsur.com/turf) | Parcourir les réunions du jour et ouvrir une course pour comparer partants, casaques et cotes disponibles. |
+| [Loto Foot](https://lecoupsur.com/lotofoot) | Choisir le format 7, 8, 12, 14 ou 15, composer ses signes 1, N et 2, puis consulter le réducteur ou les archives. |
+| [Salon Live](https://lecoupsur.com/live) | Retrouver les publications par sport, par course ou par ticket et distinguer les arrivées provisoires des résultats définitifs. |
+| [Arène Pronos](https://lecoupsur.com/arene) | Sélectionner une rencontre de football, de tennis ou de basket et suivre le classement en points. |
+
+La page multisports propose aussi des filtres pour le basket NBA, le hockey NHL, le football américain et le rugby. Les rencontres affichées dépendent du programme disponible.
+
+## Loteries
+
+| Jeu | Accès direct |
+| --- | --- |
+| [Loto](https://lecoupsur.com/loto) | Dernier tirage, numéro Chance et archives |
+| [EuroMillions](https://lecoupsur.com/euromillions) | Résultats, étoiles et historique |
+| [Keno](https://lecoupsur.com/keno) | Tirage du soir, multiplicateur et résultats précédents |
+| [Amigo](https://lecoupsur.com/amigo#archives-officielles) | Historique par date, grille personnelle et tri des gains à 2 € |
+
+[Comparer une grille Amigo](./docs/guide.md#comparer-une-grille-amigo) · [Accéder aux grilles gratuites](https://lecoupsur.com/#grilles-gratuites) · [Lire le guide des rubriques](./docs/guide.md)
+
+## Compte et assistance
+
+Certaines analyses et statistiques nécessitent un accès VIP. Les grilles gratuites sont proposées après une annonce interne, dans la limite de cinq par jour et par navigateur.
+
+- [Consulter les formules VIP](https://lecoupsur.com/tarifs) et [gérer son compte](https://lecoupsur.com/client).
+- [Contacter le support](https://lecoupsur.com/support) ou [signaler un problème de sécurité](./SECURITY.md).
+- [Mentions légales](https://lecoupsur.com/mentions-legales) · [Conditions générales de vente](https://lecoupsur.com/cgv) · [Confidentialité](https://lecoupsur.com/confidentialite)
+
+Jeux d’argent réservés aux personnes majeures. Les simulations et les résultats passés ne garantissent aucun gain.
+
+© 2026 Le Coup Sûr · Tous droits réservés. [Conditions de réutilisation](./LICENSE).

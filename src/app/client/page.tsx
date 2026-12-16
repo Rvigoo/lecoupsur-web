@@ -168,9 +168,9 @@ export default function ClientPortalPage() {
     setErrorMsg('');
     setStatusMsg('');
     setLoadingAuth(true);
-    const supabase = getSupabaseBrowser();
 
     try {
+      const supabase = getSupabaseBrowser();
       const needsCaptcha = Boolean(TURNSTILE_SITE_KEY) && !(mode === 'forgot' && forgotStep === 'verify');
       if (needsCaptcha && !captchaToken) {
         setErrorMsg('Veuillez valider la vérification anti-robot (CAPTCHA).');

@@ -5,3 +5,7 @@ Les grilles simulées sont traitées dans la page. Les fichiers d’historique, 
 ## Historique des gains et droits d’auteur
 
 Les droits réservés concernent les créations protégées du site, sous réserve des exceptions légales et des droits de tiers. Les résultats restent consultables et les grilles personnelles copiables. Le lien du pied de page pointe vers une présentation publique.
+
+## Sources des rubriques du site
+
+Les traitements serveur et les éléments réservés à l’administration sont hors du périmètre de l’interface. Les pages de sport signalent les données absentes. La présentation du projet ne contient aucune donnée de compte.

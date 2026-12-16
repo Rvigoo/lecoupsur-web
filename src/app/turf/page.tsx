@@ -17,7 +17,7 @@ import {
   ShieldCheck,
   Filter,
 } from 'lucide-react';
-import { getSupabaseBrowser } from '@/lib/supabase/client';
+import { getOptionalAccessToken } from '@/lib/supabase/client';
 import {
   CinematicDynamicIsland,
   CinematicTextScramble,
@@ -146,8 +146,7 @@ export default function TurfPmuPage() {
     setErrorMsg('');
 
     try {
-      const supabase = getSupabaseBrowser();
-      const token = (await supabase.auth.getSession()).data.session?.access_token || '';
+      const token = await getOptionalAccessToken();
       const q = raceId ? `?raceId=${encodeURIComponent(raceId)}` : '';
       const res = await fetch(`/api/turf${q}`, {
         headers: token ? { Authorization: `Bearer ${token}` } : {},
@@ -243,13 +242,13 @@ export default function TurfPmuPage() {
       {/* BANNIÈRE CINÉMATIQUE DYNAMIC ISLAND */}
       <CinematicDynamicIsland
         icon="🐎"
-        title={`Turf PMU & Quinté+ Quantique — ${totalRaces || 39} Courses Analysées`}
+        title={totalRaces ? `Turf et Quinté+ · ${totalRaces} courses` : 'Turf et Quinté+'}
         subtitle={
           quinteId
             ? `Quinté+ Officiel : ${quinteId} • Casaques officielles • Cotes PMU en direct`
-            : 'Programme Multi-Courses R1 à R5 • Base IA, Tocards d’Or & Value Bets'
+            : 'Programme du jour, partants et cotes disponibles'
         }
-        badge={dateFormatted || 'LIVE PMU'}
+        badge={dateFormatted || 'Turf'}
         details={
           <p>
             Flux hippique temps réel propulsé par le moteur quantitatif Le Coup Sûr IA : cotes évolutives, réussite driver, ferrures (D4/DA/DP) et sélection Quinté+ en 5 chevaux.

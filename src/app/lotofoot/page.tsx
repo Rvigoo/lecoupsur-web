@@ -198,40 +198,7 @@ export default function LotoFootProStudioPage() {
     if (found && Array.isArray(found.matches) && found.matches.length > 0) {
       return found;
     }
-    // Fallback propre si aucune grille ouverte sur ce format précis ce jour-là
-    const fallbackCount = selectedFormat;
-    return {
-      format: fallbackCount,
-      type: `Loto Foot ${fallbackCount}`,
-      title: `Simulateur Officiel Loto Foot ${fallbackCount}`,
-      validation: 'Prochaine ouverture FDJ',
-      jackpot:
-        fallbackCount >= 14
-          ? '500 000 €'
-          : fallbackCount === 12
-          ? '200 000 €'
-          : fallbackCount === 8
-          ? '150 000 €'
-          : '100 000 €',
-      matchesCount: fallbackCount,
-      matches: Array.from({ length: fallbackCount }, (_, idx) => ({
-        num: idx + 1,
-        homeTeam: `Équipe Domicile ${idx + 1}`,
-        awayTeam: `Équipe Extérieur ${idx + 1}`,
-        homeLogo: '',
-        awayLogo: '',
-        league: 'Compétition Européenne',
-        odds: { '1': '2.05', N: '3.30', '2': '3.55' },
-        probabilities: { '1': 46, N: 28, '2': 26 },
-        publicRepartition: { '1': 49, N: 27, '2': 24 },
-        bestSign: '1' as Sign1N2,
-        recommendedPicks: (idx < 4 ? ['1', 'N'] : ['1']) as Sign1N2[],
-        aiRating: 7.5,
-        colorTier: idx < 4 ? 'orange' : 'green',
-        strategyLabel: idx < 4 ? 'Double Sécurisé' : 'Base Solide IA',
-        predictedScore: '2-1',
-      })),
-    };
+    return null;
   }, [apiData, selectedFormat]);
 
   const matchCount = activeGrid?.matches?.length || selectedFormat;
@@ -243,7 +210,11 @@ export default function LotoFootProStudioPage() {
 
   // Initialiser les pronostics IA intelligents et les filtres dès qu'on change de format/grille
   useEffect(() => {
-    if (!activeGrid?.matches) return;
+    if (!activeGrid?.matches) {
+      setPicks([]);
+      setReductionResult(null);
+      return;
+    }
     const mLen = activeGrid.matches.length;
     // Par défaut : bases vertes en simple, jusqu'à 5 doubles oranges/rouges pour un budget réaliste immédiat
     let doublesUsed = 0;
@@ -442,7 +413,7 @@ export default function LotoFootProStudioPage() {
     currentPeriodMeta?.totalGrids ||
     apiData?.summary?.totalGrids ||
     apiData?.summary?.totalGrids1Year ||
-    565;
+    0;
   const activePeriodCounts =
     currentPeriodMeta?.countsByFormat || apiData?.summary?.countsByFormat || {};
 
@@ -578,7 +549,7 @@ export default function LotoFootProStudioPage() {
             <div className="flex flex-wrap gap-2">
               {FORMAT_TABS.map((t) => {
                 const active = selectedFormat === t.fmt;
-                const hasLive = Boolean(apiData?.activeGrids?.[`lf${t.fmt}`]);
+                const hasLive = Boolean(apiData?.activeGrids?.[`lf${t.fmt}`]?.matches?.length);
                 return (
                   <button
                     key={t.fmt}
@@ -626,6 +597,16 @@ export default function LotoFootProStudioPage() {
         <div className="spotlight-card rounded-3xl p-12 text-center text-sm text-slate-400">
           Chargement des grilles Loto Foot 7/8/12/14/15 et de l’historique 1 an…
         </div>
+      ) : !apiData ? (
+        <section className="draw-card text-center" role="status">
+          <p>Les grilles Loto Foot sont momentanément indisponibles.</p>
+          <button type="button" className="draw-button mt-3" onClick={() => loadData(false)}>Réessayer</button>
+        </section>
+      ) : mainTab === 'REDUCER' && !activeGrid ? (
+        <section className="draw-card text-center" role="status">
+          <p>Aucune grille ouverte pour le format Loto Foot {selectedFormat}.</p>
+          <button className="draw-button mt-3" type="button" onClick={() => setMainTab('HISTORY')}>Consulter les archives</button>
+        </section>
       ) : mainTab === 'REDUCER' ? (
         <>
           {/* =============================================================== */}

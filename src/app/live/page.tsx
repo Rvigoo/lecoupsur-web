@@ -32,7 +32,7 @@ const broadcastFont = Montserrat({
   weight: ['700', '800', '900'],
   display: 'swap',
 });
-import { getSupabaseBrowser } from '@/lib/supabase/client';
+import { getOptionalAccessToken } from '@/lib/supabase/client';
 import { TeamCrest } from '@/components/sports/TeamCrest';
 import { MacSegmentedControl, MacStudioWindow } from '@/components/macos/MacStudioControls';
 import { WhatsAppTicketRenderer } from '@/components/live/WhatsAppTicketRenderer';
@@ -56,6 +56,7 @@ export default function LiveSalonPage() {
   const [isSubscribed, setIsSubscribed] = useState(false);
   const [daysRemaining, setDaysRemaining] = useState(0);
   const [plan, setPlan] = useState<string | null>(null);
+  const [feedError, setFeedError] = useState(false);
   const [messages, setMessages] = useState<any[]>([]);
   const [filter, setFilter] = useState<LiveChannelFilter>('ALL');
   const [reunionFilter, setReunionFilter] = useState<string>('ALL');
@@ -98,13 +99,14 @@ export default function LiveSalonPage() {
   const loadLiveFeed = async (manual = false) => {
     setLoading(true);
     try {
-      const supabase = getSupabaseBrowser();
-      const token = (await supabase.auth.getSession()).data.session?.access_token || '';
+      const token = await getOptionalAccessToken();
       const res = await fetch('/api/live', {
         headers: token ? { Authorization: `Bearer ${token}` } : {},
       });
       const data = await res.json();
-      if (data?.success) {
+      if (!res.ok || !data?.success) throw new Error('Fil indisponible');
+      setFeedError(false);
+      if (data.success) {
         const nextMsgs: any[] = data.messages || [];
         setIsAuthenticated(Boolean(data.isAuthenticated));
         setIsSubscribed(Boolean(data.isSubscribed));
@@ -144,7 +146,7 @@ export default function LiveSalonPage() {
         }
       }
     } catch {
-      // ignore
+      setFeedError(true);
     }
     setLoading(false);
   };
@@ -560,6 +562,7 @@ export default function LiveSalonPage() {
             ) : null}
           </div>
 
+          {feedError && <p className="draw-card" role="status">Actualisation du salon indisponible. {messages.length ? 'Les derniers messages chargés restent visibles.' : 'Réessayez dans quelques instants.'}</p>}
           {/* Flux des pronostics */}
           <div className="space-y-4 min-h-[380px]">
             {filtered.map((msg, idx) => (

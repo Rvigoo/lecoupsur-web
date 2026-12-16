@@ -8,3 +8,7 @@
 ## Historique des gains et droits d’auteur
 
 Mettre les conditions de réutilisation à disposition, séparer la présentation publique des sources privées et faciliter la comparaison des gains par montant.
+
+## Sources des rubriques du site
+
+Maintenir un accès direct aux sources de chaque rubrique et documenter les services à raccorder pour exploiter le site.

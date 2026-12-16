@@ -14,7 +14,7 @@ import {
   CheckCircle2,
   Calendar,
 } from 'lucide-react';
-import { getSupabaseBrowser } from '@/lib/supabase/client';
+import { getOptionalAccessToken } from '@/lib/supabase/client';
 import {
   CinematicTextScramble,
 } from '@/components/cinematic/CinematicComponents';
@@ -160,6 +160,7 @@ function parseAiBriefSections(raw: string): AiBriefSection[] {
 
 export default function FootballAndSportsPage() {
   const [loading, setLoading] = useState(true);
+  const [unavailable, setUnavailable] = useState(false);
   const [matches, setMatches] = useState<any[]>([]);
   const [isSubscribed, setIsSubscribed] = useState(false);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
@@ -217,21 +218,21 @@ export default function FootballAndSportsPage() {
   const fetchFootAndSports = async () => {
     setLoading(true);
     try {
-      const supabase = getSupabaseBrowser();
-      const { data: sessionData } = await supabase.auth.getSession();
-      const token = sessionData.session?.access_token || '';
+      const token = await getOptionalAccessToken();
       const res = await fetch('/api/foot', {
         headers: token ? { Authorization: `Bearer ${token}` } : {},
       });
       const data = await res.json();
-      if (data?.success) {
-        setMatches(data.matches || []);
+      if (!res.ok || !data?.success || !Array.isArray(data.matches)) throw new Error('Résultats absents');
+      setUnavailable(false);
+      if (data.success) {
+        setMatches(data.matches);
         setIsSubscribed(Boolean(data.isSubscribed));
         setIsAuthenticated(Boolean(data.isAuthenticated));
         if (data.activeSeason) setActiveSeason(data.activeSeason);
       }
     } catch {
-      // ignore
+      setUnavailable(true);
     }
     setLoading(false);
   };
@@ -491,7 +492,12 @@ export default function FootballAndSportsPage() {
       {/* VUE 1 : GRILLE BROADCAST DES MATCHS AVEC LOGOS D'ÉQUIPES & DE LIGUES  */}
       {/* ===================================================================== */}
       {
-        displayedMatches.length === 0 && !loading ? (
+        unavailable && !loading ? (
+          <div className="draw-card text-center" role="status">
+            <p>Les rencontres sont momentanément indisponibles.</p>
+            <button type="button" className="draw-button mt-3" onClick={fetchFootAndSports}>Réessayer</button>
+          </div>
+        ) : displayedMatches.length === 0 && !loading ? (
           <div className="spotlight-card rounded-2xl p-8 text-center border border-white/10 space-y-2">
             <p className="text-sm font-bold text-white">
               {onlyLive && liveCount === 0

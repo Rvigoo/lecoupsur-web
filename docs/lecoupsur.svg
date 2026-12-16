@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="308" viewBox="0 0 1360 308" role="img" aria-labelledby="titre description">
+  <title id="titre">Le Coup Sûr</title>
+  <desc id="description">Football, Turf, Loto Foot et loteries. Illustration d’un terrain et d’une piste de course.</desc>
+  <defs>
+    <linearGradient id="fond" x1="0" x2="1" y1="0" y2=".2">
+      <stop stop-color="#08111f"/><stop offset=".48" stop-color="#0b1c2d"/><stop offset="1" stop-color="#103744"/>
+    </linearGradient>
+    <linearGradient id="piste" x1="0" x2="1" y1="0" y2="1">
+      <stop stop-color="#37e3c2"/><stop offset="1" stop-color="#409bcc"/>
+    </linearGradient>
+    <pattern id="grille" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1.5" fill="#b5ecff" opacity=".17"/>
+    </pattern>
+    <clipPath id="cadre"><rect width="1360" height="308" rx="24"/></clipPath>
+  </defs>
+  <g clip-path="url(#cadre)">
+    <rect width="1360" height="308" fill="url(#fond)"/>
+    <rect x="745" width="615" height="308" fill="url(#grille)"/>
+    <g transform="translate(1110 153) rotate(-17)">
+      <g fill="none" stroke="url(#piste)">
+        <rect x="-292" y="-180" width="584" height="360" rx="180" opacity=".20" stroke-width="2"/>
+        <rect x="-275" y="-163" width="550" height="326" rx="163" opacity=".34" stroke-width="2"/>
+        <rect x="-258" y="-146" width="516" height="292" rx="146" opacity=".45" stroke-width="2"/>
+        <rect x="-241" y="-129" width="482" height="258" rx="129" opacity=".5" stroke-width="2"/>
+        <path d="M-112 -163H105" stroke-width="5" stroke-linecap="round"/>
+        <path d="M-229 87A146 146 0 0 0-112 146h185" stroke-width="5" stroke-linecap="round"/>
+      </g>
+      <rect x="-168" y="-100" width="336" height="200" rx="10" fill="#123d46"/>
+      <path d="M-132-100v200M-66-100v200M0-100v200M66-100v200M132-100v200" fill="none" stroke="#226063" stroke-width="33" opacity=".46"/>
+      <g stroke="#a9f6e5" stroke-width="2.6" fill="none" opacity=".85">
+        <rect x="-168" y="-100" width="336" height="200" rx="7"/><path d="M0-100v200"/>
+        <circle r="33"/><circle r="3" fill="#a9f6e5"/>
+        <path d="M-168-52h54V52h-54m0-78h20v52h-20M168-52h-54V52h54m0-78h-20v52h20"/>
+        <path d="M-114-21q23 21 0 42M114-21q-23 21 0 42"/>
+      </g>
+      <path d="M-70 54Q-45-58 66-44" fill="none" stroke="#ffce69" stroke-width="3" stroke-dasharray="7 7"/>
+      <path d="m51-57 18 13-21 7" fill="none" stroke="#ffce69" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      <g fill="#72f5d4" stroke="#143942" stroke-width="4">
+        <circle cx="-98" cy="-37" r="11"/><circle cx="-70" cy="54" r="12"/><circle cx="80" cy="-42" r="12"/>
+      </g>
+      <g fill="#ffca67" stroke="#143942" stroke-width="4">
+        <circle cx="38" cy="22" r="11"/><circle cx="96" cy="50" r="11"/><circle cx="-3" cy="-64" r="11"/>
+      </g>
+    </g>
+    <g transform="translate(56 54) scale(.5)"><defs>
+    <linearGradient id="tlGrad" x1="36" y1="36" x2="140" y2="140" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="55%" stop-color="#22D3EE"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+    <linearGradient id="brGrad" x1="116" y1="116" x2="220" y2="220" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#34D399"/>
+      <stop offset="55%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+    <linearGradient id="coreGrad" x1="88" y1="88" x2="168" y2="168" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FDE047"/>
+      <stop offset="50%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#D97706"/>
+    </linearGradient>
+  </defs>
+  <polygon fill="url(#tlGrad)" points="36,36 140,36 140,72 72,72 72,140 36,140"/>
+  <polygon fill="url(#brGrad)" points="220,220 116,220 116,184 184,184 184,116 220,116"/>
+  <polygon fill="url(#coreGrad)" points="128,88 168,128 128,168 88,128"/></g>
+    <g font-family="Arial, Helvetica, sans-serif">
+      <text x="202" y="146" font-size="82" font-weight="700" fill="#f3f8ff" letter-spacing="-3">Le Coup <tspan fill="#6fe9d0">Sûr</tspan></text>
+      <text x="78" y="224" font-size="34" fill="#c6d9e8" font-weight="500">Football · Turf · Loto Foot · Loteries</text>
+    </g>
+  </g>
+</svg>

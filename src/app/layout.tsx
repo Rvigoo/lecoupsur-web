@@ -87,6 +87,7 @@ export const metadata: Metadata = {
   manifest: '/site.webmanifest',
   applicationName: 'Le Coup Sûr',
   appleWebApp: { capable: true, title: 'Le Coup Sûr', statusBarStyle: 'default' },
+  other: { copyright: '© 2026 Le Coup Sûr · Tous droits réservés' },
   icons: {
     icon: [
       { url: '/favicon.svg?v=bw2', type: 'image/svg+xml' },

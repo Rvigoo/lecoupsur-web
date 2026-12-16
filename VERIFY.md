@@ -7,3 +7,7 @@ Les essais réalisés sur le site publié couvrent la consultation des tirages, 
 ## Historique des gains et droits d’auteur
 
 Le parcours sans compte a délivré cinq grilles après annonce. La sixième demande a été refusée. Le calendrier a restitué les journées des 12 décembre 2011, 4 novembre 2020, 15 août 2021, 2 janvier 2022 et 15 décembre 2026.
+
+## Sources des rubriques du site
+
+Le 16 décembre 2026, une installation propre avec npm ci, la génération des types, le contrôle TypeScript et la compilation Next.js ont réussi dans un déploiement isolé sans les cinq paramètres publics de connexion, de formulaire et de publicité. Les 18 routes de la version en ligne ont répondu avec le statut HTTP 200. Ces contrôles ne couvrent pas les transactions des membres.
