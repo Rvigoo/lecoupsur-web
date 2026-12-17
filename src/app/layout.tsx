@@ -9,6 +9,7 @@ import '@fontsource/jetbrains-mono/600.css';
 import '@fontsource/jetbrains-mono/700.css';
 import './globals.css';
 import './site-public.css';
+import { AccountPreferences, AccountView } from '@/components/AccountPreferences';
 import SiteInstall from '@/components/SiteInstall';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
@@ -159,14 +160,16 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           }}
         />
         <MotionProvider>
+          <AccountPreferences>
           <SiteInstall />
           <Navbar />
-          <main className="flex-1">{children}</main>
+          <main className="flex-1"><AccountView>{children}</AccountView></main>
           <AdBannerSlot position="bottom" />
 
-          <AiPronoChatbot />
+          <AccountView><AiPronoChatbot /></AccountView>
           <CookieConsentBanner />
           <Footer />
+          </AccountPreferences>
         </MotionProvider>
       </body>
     </html>

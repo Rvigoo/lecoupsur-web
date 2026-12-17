@@ -16,3 +16,7 @@ Maintenir un accès direct aux sources de chaque rubrique et documenter les serv
 ## Accueil et Amigo du 17 décembre 2026
 
 Animer la ligne droite du Quinté et les huit accès de l’accueil. Donner à Amigo une recherche par couleur, un comparateur et une lecture descriptive du profil des sept bleus.
+
+## Génération par somme du 17 décembre 2026
+
+Rendre le générateur disponible dès l’ouverture de l’atelier. Proposer le choix de la somme des sept numéros et une analyse de chaque grille. Adapter les fonds et les préférences par profil.

@@ -1,7 +1,9 @@
 'use client';
 
-import { useMemo, useState } from 'react';
-import { ArrowRight, BrainCircuit, Check, ChevronDown, Columns2, Search, Sparkles } from 'lucide-react';
+import { useEffect, useMemo, useState } from 'react';
+import AmigoGenerator from './AmigoGenerator';
+import type { AmigoPeriod } from '@/lib/amigoSimulation';
+import { Dices, ArrowRight, BrainCircuit, Check, ChevronDown, Columns2, Search, Sparkles } from 'lucide-react';
 import { AmigoNumbers, type AmigoResult } from './AmigoHistory';
 import { formatMoney } from './AmigoGainFilters';
 import type { SimChoice } from './AmigoSimulation';
@@ -10,11 +12,11 @@ import { cleanDraws, parsePicks, profileGrid, searchPicks } from '@/lib/amigoPro
 
 const pad=(n:number)=>String(n).padStart(2,'0');
 const show=(n:number)=>n.toLocaleString('fr-FR',{maximumFractionDigits:1});
-const options=[['profile','Profil IA',BrainCircuit],['find','Mes numéros',Search],['compare','Comparer',Columns2]] as const;
+const options=[['generate','Générer',Dices],['profile','Profil IA',BrainCircuit],['find','Mes numéros',Search],['compare','Comparer',Columns2]] as const;
 const legends=['Somme','Pairs','De 1 à 14','Amplitude','Paires consécutives'];
 const format=(d:AmigoResult)=>'N° '+d.rankLabel+' · '+d.isoDate.slice(5).split('-').reverse().join('/')+' · '+(d.time||'Heure inconnue');
 type Mode=typeof options[number][0];
-type Props={draws:AmigoResult[];chosen:number[];setChosen:(n:number[])=>void;onTest:(pick:SimChoice)=>void;selectPeriod:()=>void};
+type Props={onGenerate:()=>void;generationRequest:number;period:AmigoPeriod;vip:boolean;draws:AmigoResult[];chosen:number[];setChosen:(n:number[])=>void;onTest:(pick:SimChoice)=>void;selectPeriod:()=>void};
 const badInput='Entrez des nombres différents de 1 à 28, séparés par des espaces. Maximum 7.';
 
 function Profile({rows,numbers,selectPeriod}:{rows:AmigoResult[];numbers:number[];selectPeriod:()=>void}){
@@ -74,8 +76,9 @@ function Compare({a,rows,draft,setDraft}:{a:number[];rows:AmigoResult[];draft:st
   </div>;
 }
 
-export default function AmigoLab({draws,chosen,setChosen,onTest,selectPeriod}:Props){
-  const [mode,setMode]=useState<Mode>('profile');
+export default function AmigoLab({onGenerate,generationRequest,period,vip,draws,chosen,setChosen,onTest,selectPeriod}:Props){
+  const [mode,setMode]=useState<Mode>(vip?'profile':'generate');
+  useEffect(()=>{if(!vip)setMode('generate')},[generationRequest,vip]);
   const [draft,setDraft]=useState<string|null>(null);
   const [scope,setScope]=useState<'any'|'blue'|'yellow'>('any');
   const [limit,setLimit]=useState(5);
@@ -93,9 +96,14 @@ export default function AmigoLab({draws,chosen,setChosen,onTest,selectPeriod}:Pr
     <div className="lab-title"><div><h2 className="draw-heading" id="amigo-lab-title"><Sparkles size={20} aria-hidden/> Atelier Amigo</h2>
       <p>{valid.length} tirage{valid.length===1?'':'s'} dans la période choisie</p></div>
       <div className="lab-options" role="group" aria-label="Analyses disponibles">
-        {options.map(([id,label,Icon])=><button type="button" key={id} aria-pressed={mode===id} onClick={()=>{if(id==='compare'&&!second)setExample(valid[0]);setMode(id);setLimit(5)}}><Icon size={16} aria-hidden/>{label}</button>)}
+        {options.map(([id,label,Icon])=><button type="button" key={id} aria-pressed={mode===id} onClick={()=>{if(id==='generate'&&vip){onGenerate();return}if(id==='compare'&&!second)setExample(valid[0]);setMode(id);setLimit(5)}}><Icon size={16} aria-hidden/>{label}</button>)}
       </div>
     </div>
+    {!vip&&<div hidden={mode!=='generate'}>
+      <AmigoGenerator period={period} vip={false} rows={valid} chosen={chosen} onTest={onTest}
+        onUse={numbers=>{setChosen(numbers);setDraft(numbers.join(' '));setMode('profile');document.getElementById('analyse')?.scrollIntoView({block:'start'})}}/>
+    </div>}
+    {mode!=='generate'&&<>
     <div className="lab-inputs">
       <label className="lab-field">{mode==='find'?'Chercher ensemble de 1 à 7 numéros':mode==='compare'?'Grille A':'Mes 7 numéros'}
         <input type="text" autoComplete="off" autoCorrect="off" maxLength={42} value={text} placeholder="Ex. 2 3 5 8" aria-invalid={!numbers}
@@ -120,6 +128,7 @@ export default function AmigoLab({draws,chosen,setChosen,onTest,selectPeriod}:Pr
       </>}
     </>:!ready?<p>Complétez la grille avec {7-numbers.length} numéro{numbers.length===6?'':'s'} de 1 à 28.</p>:mode==='compare'?
       <Compare a={numbers} rows={samples} draft={second} setDraft={setSecond}/>:<Profile numbers={numbers} rows={samples} selectPeriod={selectPeriod}/>}
-    <p className="lab-disclaimer">Analyse de l’historique sur votre appareil. Vos numéros restent dans cette page. Chaque tirage est indépendant.</p>
+    </>}
+    <p className="lab-disclaimer">{mode==='generate'?'Les contraintes sont traitées par le serveur du site.':'L’analyse de votre sélection se fait dans votre navigateur.'} Chaque tirage est indépendant. Aucun gain n’est garanti.</p>
   </section>;
 }

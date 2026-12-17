@@ -71,4 +71,4 @@ Jeux d’argent réservés aux personnes majeures. Les simulations et les résul
 
 ## [Atelier Amigo](https://lecoupsur.com/amigo#analyse)
 
-Recherchez vos numéros par couleur, comparez deux grilles à 2 € par tirage et explorez les profils de tirages proches. L’analyse se fait dans le navigateur. Les tirages passés ne prédisent aucun gain.
+Créez une grille avec une somme exacte ou une fourchette, recherchez vos numéros par couleur, comparez deux grilles à 2 € par tirage et explorez les profils de tirages proches. La génération est traitée par le site et la comparaison se fait dans le navigateur. Les tirages passés ne prédisent aucun gain.

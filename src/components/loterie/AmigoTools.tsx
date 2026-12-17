@@ -3,7 +3,6 @@
 import Link from 'next/link';
 import { useState } from 'react';
 import { ChartColumn, Crown, RotateCcw, ScanSearch, Sparkles } from 'lucide-react';
-import type { AmigoPeriod } from '@/lib/amigoSimulation';
 import type { SimChoice } from './AmigoSimulation';
 import { getSupabaseBrowser } from '@/lib/supabase/client';
 
@@ -43,63 +42,24 @@ export function AmigoStats({vip,logged,stats}:{vip:boolean;logged:boolean;stats?
   </section>;
 }
 
-export function AmigoBoard({vip,period,onTest,grid,setGrid}:{grid:number[];setGrid:(nums:number[])=>void;vip:boolean;period:AmigoPeriod;onTest:(choice:SimChoice)=>void}){
-  const [mode,setMode]=useState<'grid'|'must'|'exclude'>('grid');
-  const [options,setOptions]=useState<{must:number[];exclude:number[]}>({must:[],exclude:[]});
-  const lists={...options,grid};
-  const [strategy,setStrategy]=useState('BALANCED');
-  const [error,setError]=useState('');
-  const [grids,setGrids]=useState<number[][]>([]);
-  const [busy,setBusy]=useState(false);
-  const {must,exclude}=lists;
+export function AmigoBoard({vip,onTest,grid,setGrid,onGenerate}:{onGenerate:()=>void;grid:number[];setGrid:(nums:number[])=>void;vip:boolean;onTest:(choice:SimChoice)=>void}){
   const pick=(n:number)=>{
-    const selected=lists[mode];
-    if(!selected.includes(n)&&selected.length>=(mode==='exclude'?21:7)){setError('Retirez un numéro avant d’en ajouter un autre.');return}
-    const next=selected.includes(n)?selected.filter(v=>v!==n):[...selected,n].sort((a,b)=>a-b);
-    setError('');
-    const obj={...lists,[mode]:next};
-    if(mode==='must')obj.exclude=exclude.filter(v=>v!==n);
-    if(mode==='exclude')obj.must=must.filter(v=>v!==n);
-    if(mode==='grid')setGrid(next);
-    else setOptions({must:obj.must,exclude:obj.exclude});
+    if(grid.includes(n))setGrid(grid.filter(x=>x!==n));
+    else if(grid.length<7)setGrid([...grid,n].sort((a,b)=>a-b));
   };
-  async function generate(){
-    setBusy(true);setError('');setGrids([]);
-    try{
-      const res=await fetch('/api/amigo',{method:'POST',headers:{...await authHeaders(),'Content-Type':'application/json'},
-        body: JSON.stringify({action:'generate_tickets',mandatoryBalls:must,excludedBalls:exclude,strategy,period,stake:2})});
-      const json=await res.json();
-      if(!res.ok)throw Error(json.error || 'Génération impossible.');
-      setGrids(json.grids.map((g:{numbers:number[]})=>g.numbers));
-    } catch(e){setError(e instanceof Error?e.message:'Erreur de connexion.')}
-    finally{setBusy(false)}
-  }
   return <section className="draw-card">
+    <button type="button" className="vip-board-link" onClick={onGenerate}><Sparkles size={18}/>{vip?'Ouvrir le Générateur VIP':'Générer avec l’IA par somme'}</button>
     <div className="flex items-center flex-wrap justify-between gap-3"><h2 className="draw-heading">Tester mes 7 numéros</h2>
-      <button type="button" className="draw-button" onClick={()=>{setGrid([]);setOptions({must:[],exclude:[]});setGrids([]);setError('')}}><RotateCcw size={15}/> Effacer</button>
+      <button type="button" className="draw-button" onClick={()=>setGrid([])}><RotateCcw size={15}/> Effacer</button>
     </div>
     <p className="text-sm text-slate-300 leading-relaxed mt-2">Choisissez une grille pour consulter les gains théoriques à 2 € par tirage.</p>
-    {vip && <div className="period-controls flex-wrap mt-3">{([['grid','Ma grille'],['must','Favoris'],['exclude','Exclus']] as const).map(([v,label])=>
-      <button key={v} type="button" aria-pressed={mode===v} onClick={()=>{setMode(v);setError('')}}>{label} ({lists[v].length})</button>)}</div>}
     <div className="amigo-keyboard">
       {Array.from({length:28},(_,i)=>i+1).map(n=>
-        <button type="button" key={n} onClick={()=>pick(n)} aria-pressed={lists[mode].includes(n)}>{pad(n)}</button>)}
+        <button type="button" key={n} disabled={!grid.includes(n)&&grid.length===7} onClick={()=>pick(n)} aria-pressed={grid.includes(n)}>{pad(n)}</button>)}
     </div>
-    <button type="button" className="draw-button primary" disabled={grid.length!==7} onClick={()=>onTest({numbers:grid})}><ScanSearch size={18}/> Simuler ma grille ({grid.length}/7)</button>
-    <div className="border-t border-white/10 mt-6 pt-5">
-      {vip?<><h3 className="font-bold mb-3">Générateur VIP</h3>
-        <div className="flex flex-wrap gap-3">
-          <select className="min-h-11 bg-slate-900 px-3 rounded-xl text-sm" aria-label="Méthode de sélection" value={strategy} onChange={e=>setStrategy(e.target.value)}>
-            <option value="BALANCED">Parité équilibrée</option><option value="HOT">Numéros fréquents</option>
-            <option value="DUE">Grands écarts</option><option value="ZERO_DUP_2EUR">Sans doublon récent</option>
-          </select>
-          <button type="button" disabled={busy} onClick={generate} className="draw-button"><Sparkles size={16}/>{busy?'Calcul…':'Créer des grilles'}</button>
-        </div>
-        {grids.map(nums=><div key={nums.join('-')} className="flex flex-wrap items-center gap-3 justify-between py-3 border-b border-white/10">
-          <span className="text-sm font-bold tabular-nums">{nums.map(pad).join(' · ')}</span>
-          <button className="draw-button" type="button" onClick={()=>onTest({numbers:nums})}><ScanSearch size={16}/>Simuler</button>
-        </div>)}</>:<Link className="text-cyan-200 underline underline-offset-4 text-sm" href="/?jeu=amigo#grilles-gratuites">Générer une grille gratuite avec une annonce</Link>}
-      {error && <p className="mt-3 text-sm text-amber-200" role="alert">{error}</p>}
+    <div className="flex items-center flex-wrap gap-3">
+      <button type="button" className="draw-button primary" disabled={grid.length!==7} onClick={()=>onTest({numbers:grid})}><ScanSearch size={18}/> Simuler ma grille ({grid.length}/7)</button>
+      {grid.length>0&&<b>Somme {grid.reduce((a,b)=>a+b,0)}</b>}
     </div>
-  </section>
+  </section>;
 }

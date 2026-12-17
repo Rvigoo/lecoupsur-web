@@ -1,4 +1,6 @@
 'use client';
+import { usePreferences, ProfileAppearance } from '@/components/AccountPreferences';
+
 
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
@@ -62,32 +64,7 @@ export default function ClientPortalPage() {
   const [generatingCode, setGeneratingCode] = useState(false);
   const [copiedCode, setCopiedCode] = useState(false);
   const [savingAvatar, setSavingAvatar] = useState(false);
-  const [themeMode, setThemeMode] = useState<'dark' | 'light'>('dark');
-
-  useEffect(() => {
-    try {
-      const saved = localStorage.getItem('lcs_theme');
-      if (saved === 'light') {
-        setThemeMode('light');
-        document.documentElement.classList.add('light');
-        document.documentElement.classList.remove('dark');
-      }
-    } catch {}
-  }, []);
-
-  const handleToggleTheme = (next: 'dark' | 'light') => {
-    setThemeMode(next);
-    try {
-      localStorage.setItem('lcs_theme', next);
-    } catch {}
-    if (next === 'light') {
-      document.documentElement.classList.add('light');
-      document.documentElement.classList.remove('dark');
-    } else {
-      document.documentElement.classList.remove('light');
-      document.documentElement.classList.add('dark');
-    }
-  };
+  const {theme:themeMode,changeTheme:handleToggleTheme}=usePreferences();
 
   const loadClientPortal = async (accessToken?: string) => {
     try {
@@ -1123,6 +1100,7 @@ export default function ClientPortalPage() {
                 <span>Mode Clair</span>
               </button>
             </div>
+            <ProfileAppearance/>
           </div>
 
           <div className="spotlight-card rounded-3xl p-6 space-y-4 border border-cyan-500/25">

@@ -13,3 +13,7 @@ Documentation des 18 pages publiques et membres, du football multisports, des co
 ## Accueil et Amigo du 17 décembre 2026
 
 Ajout d’une bande SVG originale de douze poses et de huit scènes vectorielles. Les animations respectent les préférences de mouvement réduit et s’arrêtent hors écran. Ajout des fenêtres de 5, 15, 30 et 60 minutes et de trois outils dans Amigo.
+
+## Génération par somme du 17 décembre 2026
+
+Ajout de la sélection automatique, de la somme cible et de la plage inclusive, avec graphique des sommes et raccourci vers le profil de chaque grille. Quatre méthodes VIP et réglages par profil avec conservation facultative de la sélection.

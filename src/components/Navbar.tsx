@@ -1,4 +1,6 @@
 'use client';
+import { usePreferences } from '@/components/AccountPreferences';
+
 
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
@@ -26,37 +28,8 @@ export default function Navbar() {
   const pathname = usePathname() || '/';
   const [mobileOpen, setMobileOpen] = useState(false);
   const [userEmail, setUserEmail] = useState<string | null>(null);
-  const [themeMode, setThemeMode] = useState<'dark' | 'light'>('dark');
-
-  useEffect(() => {
-    try {
-      const saved = localStorage.getItem('lcs_theme');
-      if (saved === 'light') {
-        setThemeMode('light');
-        document.documentElement.classList.add('light');
-        document.documentElement.classList.remove('dark');
-      } else {
-        setThemeMode('dark');
-        document.documentElement.classList.remove('light');
-        document.documentElement.classList.add('dark');
-      }
-    } catch {}
-  }, []);
-
-  const toggleTheme = () => {
-    const next = themeMode === 'dark' ? 'light' : 'dark';
-    setThemeMode(next);
-    try {
-      localStorage.setItem('lcs_theme', next);
-    } catch {}
-    if (next === 'light') {
-      document.documentElement.classList.add('light');
-      document.documentElement.classList.remove('dark');
-    } else {
-      document.documentElement.classList.remove('light');
-      document.documentElement.classList.add('dark');
-    }
-  };
+  const {theme:themeMode,changeTheme}=usePreferences();
+  const toggleTheme=()=>changeTheme(themeMode==='dark'?'light':'dark');
 
   useEffect(() => {
     let supabase;

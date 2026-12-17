@@ -13,3 +13,7 @@ Les traitements serveur et les éléments réservés à l’administration sont 
 ## Accueil et Amigo du 17 décembre 2026
 
 L’analyse reste dans le navigateur. Les profils sont descriptifs, le tirage d’exemple est écarté et aucun taux de réussite n’est annoncé. La livraison du dépôt est limitée à l’interface et aux ressources graphiques.
+
+## Génération par somme du 17 décembre 2026
+
+Les visiteurs disposent du quota commun. La personnalisation par favoris et exclusions reste liée aux droits confirmés par le serveur. Seuls les composants et les fonctions de présentation sont distribués dans cette copie.

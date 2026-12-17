@@ -1,8 +1,11 @@
 'use client';
+import { usePreferences } from '@/components/AccountPreferences';
+
 
 import { useState, useCallback, useEffect, useRef, useMemo } from 'react';
 import dynamic from 'next/dynamic';
-import { ArrowUpRight, Check, Copy, Pause, Play, RefreshCw, ScanSearch } from 'lucide-react';
+import AmigoGenerator from '@/components/loterie/AmigoGenerator';
+import { Sparkles, ArrowUpRight, Check, Copy, Pause, Play, RefreshCw, ScanSearch } from 'lucide-react';
 import { LotteryNav } from '@/components/loterie/LotteryNav';
 import { AmigoNumbers, AmigoHistory, type AmigoResult } from '@/components/loterie/AmigoHistory';
 import { AmigoSimulation, type SimChoice } from '@/components/loterie/AmigoSimulation';
@@ -15,10 +18,12 @@ type ResponseData = {draws:AmigoResult[];asOf:number;healthy:boolean;partial:boo
 const sections=[['history','Historique'],['board','Ma grille'],['analyse','Analyse IA'],['stats','Stats VIP']] as const;
 
 export default function AmigoPage(){
-  const [chosen,setChosen]=useState<number[]>([]);
+  const {chosen,setChosen,period,setPeriod}=usePreferences();
   const [data,setData]=useState<ResponseData|null>(null);
-  const [period,setPeriod]=useState<AmigoPeriod>('24h');
   const [tab,setTab]=useState<typeof sections[number][0]>('history');
+  const [generationRequest,setGenerationRequest]=useState(0);
+  const [profileRequest,setProfileRequest]=useState(0);
+  const vip=!!data?.isSubscribed;
   const [busy,setBusy]=useState(true);
   const [error,setError]=useState(false);
   const [active,setActive]=useState(true);
@@ -45,6 +50,16 @@ export default function AmigoPage(){
     }
   };
 
+  useEffect(()=>{
+    if(vip&&location.hash==='#analyse')requestAnimationFrame(()=>document.getElementById('generateur-vip')?.scrollIntoView({block:'start'}));
+  },[vip]);
+  const showGenerator=()=>{
+    if(vip){
+      document.getElementById('generateur-vip')?.scrollIntoView({block:'start'});return;
+    }
+    chooseTab('analyse');setGenerationRequest(n=>n+1);
+    requestAnimationFrame(()=>document.getElementById('analyse')?.scrollIntoView({block:'start'}));
+  };
   const load=useCallback(async(light=false)=>{
     if(light&&controller.current)return;
     controller.current?.abort();
@@ -108,6 +123,13 @@ export default function AmigoPage(){
   }
   return <div className="amigo-page tabular-nums">
     <LotteryNav active="AMIGO"/>
+    {vip&&<section className="draw-card amigo-lab vip-first" id="generateur-vip" aria-labelledby="vip-title">
+      <AmigoGenerator vip={true} period={period} onPeriod={setPeriod} rows={draws} chosen={chosen} onTest={onTest}
+        onUse={numbers=>{
+          setChosen(numbers);setProfileRequest(v=>v+1);chooseTab('analyse');
+          requestAnimationFrame(()=>document.getElementById('analyse')?.scrollIntoView({block:'start'}));
+        }}/>
+    </section>}
     <section className="draw-card amigo-main" aria-labelledby="amigo-title">
       <div className="amigo-title">
         <div>
@@ -124,6 +146,7 @@ export default function AmigoPage(){
         <AmigoNumbers draw={latest}/>
         <div className="flex gap-2 items-center flex-wrap">
           <button type="button" className="draw-button primary" onClick={()=>fromDraw(latest)}><ScanSearch size={18}/> Simuler à 2 €</button>
+          <button type="button" className="draw-button" onClick={showGenerator}><Sparkles size={16}/> Générer IA</button>
           <button type="button" className="draw-button" onClick={copyDraw}>{copy==='Copié'?<Check size={16}/>:<Copy size={16}/>}{copy||'Copier'}</button>
         </div>
       </div>:<p className="py-5 text-sm" role="status">{busy?'Chargement des tirages FDJ…':'Résultats momentanément indisponibles.'}</p>}
@@ -151,8 +174,8 @@ export default function AmigoPage(){
     <div hidden={tab!=='history'}>
       <AmigoHistory period={period} chosen={chosen} setChosen={setChosen} draws={draws} loading={busy} onTest={fromDraw} onRetry={refresh}/>
     </div>
-    <div hidden={tab!=='board'}><AmigoBoard grid={chosen} setGrid={setChosen} vip={!!data?.isSubscribed} period={period} onTest={onTest}/></div>
-    {tab==='analyse' && (data?<AmigoLab draws={draws} chosen={chosen} setChosen={setChosen} onTest={onTest} selectPeriod={()=>setPeriod('100')}/>:<p className="draw-card" role="status">{busy?'Chargement des tirages…':'Historique indisponible. Actualisez les résultats.'}</p>)}
+    <div hidden={tab!=='board'}><AmigoBoard onGenerate={showGenerator} grid={chosen} setGrid={setChosen} vip={vip} onTest={onTest}/></div>
+    {tab==='analyse' && (data?<AmigoLab key={String(vip)+'-'+profileRequest} onGenerate={showGenerator} generationRequest={generationRequest} period={period} vip={!!data.isSubscribed} draws={draws} chosen={chosen} setChosen={setChosen} onTest={onTest} selectPeriod={()=>setPeriod('100')}/>:<p className="draw-card" role="status">{busy?'Chargement des tirages…':'Historique indisponible. Actualisez les résultats.'}</p>)}
     {tab==='stats' && <AmigoStats vip={!!data?.isSubscribed} logged={!!data?.isAuthenticated} stats={data?.period===period?data.analytics:null}/>}
     <details className="draw-card">
       <summary className="font-bold cursor-pointer">Barème des gains pour 2 €</summary>

@@ -35,8 +35,8 @@ function nearest(v:number[],centers:number[][]){
 
 /** K-means déterministe. Une couleur de référence, les 7 bleus. Les jaunes ne composent jamais une grille.
  * Aucune extrapolation au prochain tirage. Exclut la référence de la base d'apprentissage. */
-export function profileGrid<T extends Draw>(numbers:number[],draws:T[]){
-  if(!validNumbers(numbers,7)||draws.length<12) return null;
+export function fitProfiles<T extends Draw>(draws:T[]){
+  if(draws.length<12)return null;
   const raw=draws.map(d=>describeGrid(d.blueBalls));
   const means=center(raw);
   const deviations=means.map((m,i)=>Math.sqrt(raw.reduce((s,x)=>s+(x[i]-m)**2,0)/raw.length)||1);
@@ -69,12 +69,25 @@ export function profileGrid<T extends Draw>(numbers:number[],draws:T[]){
     if(loss<bestLoss){bestLoss=loss;centers=start;membership=final}
     if(loss===0)break;
   }
-  const metrics=describeGrid(numbers);
-  const q=standard(metrics);
   const groups=centers.map((_,id)=>({
     id, rows:raw.filter((_,i)=>membership[i]===id)
   })).filter(group=>group.rows.length);
-  const selected=groups[nearest(q,groups.map(g=>centers[g.id]))];
+  const available=groups.map(g=>centers[g.id]);
+  function match(metrics:number[]){
+    const q=standard(metrics);
+    const index=nearest(q,available);
+    return {selected:groups[index],q,distance:distance(q,available[index])};
+  }
+  return {match,groups,points,membership};
+}
+
+export function profileGrid<T extends Draw>(numbers:number[],draws:T[]){
+  if(!validNumbers(numbers,7))return null;
+  const model=fitProfiles(draws);
+  if(!model)return null;
+  const {match,groups,points,membership}=model;
+  const metrics=describeGrid(numbers);
+  const {selected,q}=match(metrics);
   const similar=draws.map((draw,i)=>({draw,distance:distance(q,points[i]),id:membership[i]}))
     .filter(x=>x.id===selected.id).sort((a,b)=>a.distance-b.distance).slice(0,3);
   return {count:draws.length,size:selected.rows.length,groups:groups.length,selectedIndex:groups.indexOf(selected),distribution:groups.map(g=>g.rows.length),metrics,means:center(selected.rows),similar};

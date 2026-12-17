@@ -15,3 +15,7 @@ Le 16 décembre 2026, une installation propre avec npm ci, la génération des t
 ## Accueil et Amigo du 17 décembre 2026
 
 Compilation de la version web, contrôle en portrait à 320 et 390 pixels, parcours du profil, recherche par couleur, comparaison, simulation à 2 € et panneau VIP. Vérification du regroupement sur soixante fenêtres de tirages. La copie du dépôt conserve son visuel WebP.
+
+## Génération par somme du 17 décembre 2026
+
+Les 148 sommes de 28 à 175 sont atteignables avec sept numéros distincts. Contrôle du compteur partagé, de la mise à 2 euros et des erreurs de saisie. Isolation du cache entre deux profils simulés et le mode visiteur.
