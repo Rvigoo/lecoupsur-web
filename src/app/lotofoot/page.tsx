@@ -1,5 +1,8 @@
 'use client';
 
+import Link from 'next/link';
+import { LatestFootGrids, usePublished } from '@/components/PublishedOverview';
+
 import React, { useEffect, useMemo, useState } from 'react';
 import {
   Trophy,
@@ -20,8 +23,6 @@ import {
 } from 'lucide-react';
 import {
   CinematicDynamicIsland,
-  CinematicOdometer,
-  CinematicTextScramble,
 } from '@/components/cinematic/CinematicComponents';
 import { TeamCrest } from '@/components/sports/TeamCrest';
 import { MacMinMaxRange, MacSegmentedControl, MacStudioWindow } from '@/components/macos/MacStudioControls';
@@ -120,6 +121,7 @@ const FILTER_ROWS: FilterRowDef[] = [
 ];
 
 export default function LotoFootProStudioPage() {
+  const overview = usePublished();
   const [mainTab, setMainTab] = useState<'REDUCER' | 'HISTORY'>('REDUCER');
   const [selectedFormat, setSelectedFormat] = useState<FormatNum>(15);
   const [selectedPeriod, setSelectedPeriod] = useState<PeriodKey>('ALL');
@@ -409,13 +411,9 @@ export default function LotoFootProStudioPage() {
     return () => clearTimeout(timer);
   }, [normalizedCheckCombo, selectedPeriod]);
 
-  const activePeriodTotal =
-    currentPeriodMeta?.totalGrids ||
-    apiData?.summary?.totalGrids ||
-    apiData?.summary?.totalGrids1Year ||
-    0;
-  const activePeriodCounts =
-    currentPeriodMeta?.countsByFormat || apiData?.summary?.countsByFormat || {};
+  const publishedPeriod = apiData?.periodsMeta?.[selectedPeriod] ?? overview?.periods?.[selectedPeriod];
+  const activePeriodTotal: number | undefined = publishedPeriod?.totalGrids;
+  const activePeriodCounts: Record<string,number> | undefined = publishedPeriod?.countsByFormat;
 
   const singlesCount = picks.filter((p) => p.length === 1).length;
   const doublesCount = picks.filter((p) => p.length === 2).length;
@@ -425,41 +423,27 @@ export default function LotoFootProStudioPage() {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-7 tabular-nums">
       <CinematicDynamicIsland
         icon="⚽"
-        title="Studio Loto Foot Pro 7 • 8 • 12 • 14 • 15 & Réducteur Expert IA"
-        subtitle={`${apiData?.periodsMeta?.ALL?.totalGrids || activePeriodTotal} grilles officielles enregistrées sur le SaaS (6 Mois • 1 An • Tous) • Réduction -1 / -2 / -3`}
-        badge="ANTI-DOUBLON SAAS"
+        title="Loto Foot 7 · 8 · 12 · 14 · 15"
+        subtitle="Sélectionnez un format, puis vérifiez vos choix dans l’historique."
+        badge="1N2"
       />
 
       {/* EN-TÊTE PRINCIPAL + SÉLECTEUR PÉRIODE (6 MOIS / 1 AN / TOUS) & FORMAT */}
       <div className="spotlight-card rounded-3xl p-6 sm:p-7 border border-cyan-500/35 space-y-5">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div className="space-y-1.5">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="px-3 py-1 rounded-full bg-cyan-500/15 border border-cyan-400/35 text-cyan-300 text-xs font-black">
-                🎯 PRÉCISION IA • INDICES COULEURS SOFASCORE / FOOTSTATS / PRONOSOFT
-              </span>
-              <span className="px-3 py-1 rounded-full bg-cyan-500/15 border border-cyan-400/35 text-cyan-200 text-xs font-bold">
-                Base SaaS : 6 Mois • 1 An • Toutes Saisons
-              </span>
-            </div>
-
             <h1 className="text-2xl sm:text-3xl font-black text-white flex items-center gap-2.5">
               <Trophy className="w-7 h-7 text-cyan-400 shrink-0" aria-hidden="true" />
-              <CinematicTextScramble text="Système Réducteur Loto Foot & Archives Multi-Années" />
+              <span>Résultats et réducteur Loto Foot</span>
             </h1>
-            <p className="text-xs sm:text-sm text-slate-400">
-              <CinematicOdometer
-                value={activePeriodTotal}
-                className="font-black text-cyan-300"
-              />{' '}
-              grilles sorties actives sur le filtre{' '}
-              <strong className="text-cyan-300">
-                {PERIOD_TABS.find((p) => p.key === selectedPeriod)?.label}
-              </strong>{' '}
-              (LF7 : {activePeriodCounts['7'] || 0}, LF8 : {activePeriodCounts['8'] || 0}, LF12 :{' '}
-              {activePeriodCounts['12'] || 0}, LF14/15 :{' '}
-              {(activePeriodCounts['14'] || 0) + (activePeriodCounts['15'] || 0)}) — stockées dans le SaaS.
-            </p>
+            <p className="pub-hint">Le 1 indique une victoire à domicile, le N un match nul et le 2 une victoire à l’extérieur. <Link href="/foot" prefetch={false}>Voir les matchs</Link></p>
+            {activePeriodTotal !== undefined && <p className="pub-hint">
+              <strong>{activePeriodTotal.toLocaleString('fr-FR')} grilles</strong> · {PERIOD_TABS.find(p => p.key === selectedPeriod)?.label}
+              {activePeriodCounts && <span className="pub-counts">
+                {['7','8','12','14','15'].map(fmt => typeof activePeriodCounts[fmt] === 'number' &&
+                  <span key={fmt}>LF{fmt} <b>{activePeriodCounts[fmt].toLocaleString('fr-FR')}</b></span>)}
+              </span>}
+            </p>}
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
@@ -486,7 +470,7 @@ export default function LotoFootProStudioPage() {
               }`}
             >
               <History className="w-4 h-4" />
-              <span>Historique ({activePeriodTotal.toLocaleString('fr-FR')})</span>
+              <span>Historique{activePeriodTotal !== undefined ? ' (' + activePeriodTotal.toLocaleString('fr-FR') + ')' : ''}</span>
             </button>
 
             <button
@@ -508,7 +492,7 @@ export default function LotoFootProStudioPage() {
               Période d’analyse &amp; anti-doublon :
             </span>
             {PERIOD_TABS.map((p) => {
-              const pCount = apiData?.periodsMeta?.[p.key]?.totalGrids;
+              const pCount = apiData?.periodsMeta?.[p.key]?.totalGrids ?? overview?.periods?.[p.key]?.totalGrids;
               const isSelected = selectedPeriod === p.key;
               return (
                 <button
@@ -594,9 +578,7 @@ export default function LotoFootProStudioPage() {
       </div>
 
       {loading ? (
-        <div className="spotlight-card rounded-3xl p-12 text-center text-sm text-slate-400">
-          Chargement des grilles Loto Foot 7/8/12/14/15 et de l’historique 1 an…
-        </div>
+        <LatestFootGrids/>
       ) : !apiData ? (
         <section className="draw-card text-center" role="status">
           <p>Les grilles Loto Foot sont momentanément indisponibles.</p>

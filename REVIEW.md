@@ -21,3 +21,7 @@ Les visiteurs disposent du quota commun. La personnalisation par favoris et excl
 ## Espace développeurs du 17 décembre 2026
 
 Cette copie privée distribue uniquement la présentation. Le traitement, les routes, les identifiants, les fichiers de configuration et les données de compte restent hors du dépôt.
+
+## Accès aux pages publiques le 17 décembre 2026
+
+Les aperçus utilisent uniquement des champs publics. Les profils et les clés restent réservés aux sessions autorisées.

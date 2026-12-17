@@ -1,5 +1,7 @@
 'use client';
 
+import { FixtureList } from '@/components/PublishedOverview';
+
 import React, { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import {
@@ -16,7 +18,6 @@ import {
 } from 'lucide-react';
 import { getOptionalAccessToken } from '@/lib/supabase/client';
 import {
-  CinematicTextScramble,
 } from '@/components/cinematic/CinematicComponents';
 import { TeamCrest, LeagueBadge } from '@/components/sports/TeamCrest';
 import { MacSegmentedControl, MacStudioWindow } from '@/components/macos/MacStudioControls';
@@ -322,9 +323,11 @@ export default function FootballAndSportsPage() {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 py-5 space-y-5 tabular-nums">
       <MacStudioWindow
-        title={`Affiches Foot & Sport, Cotes • Saison ${activeSeason}`}
-        subtitle={`${matches.length} affiches en direct • Analyses IA & Cotes Multi-Sports`}
-        badge={isSubscribed ? 'VIP Actif' : 'Direct'}
+        title="Programme sportif"
+        subtitle={unavailable ? 'Actualisation du programme indisponible' : loading && !matches.length
+          ? 'Programme publié · Actualisation en cours'
+          : matches.length + ' rencontres publiées · ' + matches.filter(m => m.isLive === true).length + ' en direct'}
+        badge={isSubscribed ? 'VIP Actif' : 'Matchs'}
         headerRight={
           <div className="flex flex-wrap items-center gap-2">
             <Link
@@ -340,7 +343,7 @@ export default function FootballAndSportsPage() {
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h1 className="text-xl sm:text-2xl font-black text-white flex items-center gap-2.5">
               <Trophy className="w-6 h-6 text-cyan-400 shrink-0" aria-hidden="true" />
-              <CinematicTextScramble text="Scoreboard Multi-Sports & Écussons Officiels" />
+              <span>Matchs de football et autres sports</span>
             </h1>
             <span className="px-3 py-1 rounded-full bg-cyan-500/12 border border-cyan-400/30 text-cyan-200 text-xs font-semibold inline-flex items-center gap-1.5">
               <Calendar className="w-3.5 h-3.5" aria-hidden="true" />
@@ -348,6 +351,7 @@ export default function FootballAndSportsPage() {
             </span>
           </div>
 
+          <p className="pub-hint">Choisissez une date et un championnat ou cherchez une équipe. Le filtre « En direct » garde seulement les rencontres signalées en cours. <Link href="/developpeurs/fixtures" prefetch={false}>Consulter le programme par API</Link></p>
           {/* BARRE DE FILTRES SPORT + JOUR (VUE MATCHS) */}
             <div className="pt-3 border-t border-white/10 space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-3">
@@ -497,7 +501,7 @@ export default function FootballAndSportsPage() {
             <p>Les rencontres sont momentanément indisponibles.</p>
             <button type="button" className="draw-button mt-3" onClick={fetchFootAndSports}>Réessayer</button>
           </div>
-        ) : displayedMatches.length === 0 && !loading ? (
+        ) : loading && !matches.length ? <FixtureList/> : displayedMatches.length === 0 ? (
           <div className="spotlight-card rounded-2xl p-8 text-center border border-white/10 space-y-2">
             <p className="text-sm font-bold text-white">
               {onlyLive && liveCount === 0

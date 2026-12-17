@@ -3,9 +3,8 @@ import { buildRouteMetadata } from '@/lib/seo';
 
 export const metadata = buildRouteMetadata({
   path: '/tarifs',
-  title: 'Tarifs & Abonnement VIP — 3 Mois Offerts',
-  description:
-    'Découvrez les formules VIP Le Coup Sûr : accès complet Turf Quinté+, Football H2H, Loto Foot, Loto, EuroMillions et Keno.',
+  title: 'Tarifs VIP et accès gratuits',
+  description: 'Comparez les durées et les prix des formules VIP. Découvrez les résultats en accès libre, les analyses pour abonnés et les crédits pour développeurs.',
 });
 
 export default function TarifsLayout({ children }: { children: ReactNode }) {

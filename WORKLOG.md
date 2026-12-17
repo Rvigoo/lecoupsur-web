@@ -21,3 +21,7 @@ Ajout de la sélection automatique, de la somme cible et de la plage inclusive, 
 ## Espace développeurs du 17 décembre 2026
 
 Ajout de l’interface développeurs, des guides n8n et MCP, des fiches de référence, des comparatifs et des liens de navigation.
+
+## Accès aux pages publiques le 17 décembre 2026
+
+Aperçus publics des matchs et tirages, compteurs de grilles par période, accueil de connexion et liens d’assistance.

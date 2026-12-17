@@ -57,7 +57,7 @@ export default function AppPage() {
     <section className="draw-card install-lead">
       <Image src="/icon-192.png" width={76} height={76} alt="" className="rounded-2xl mb-5" unoptimized/>
       <p className="amigo-eyebrow">LE COUP SÛR SUR VOTRE ÉCRAN</p>
-      <h1>{installed?'Le site est installé':'Retrouvez vos résultats en un geste'}</h1>
+      <h1>{installed?'Le site est installé':'Installer Le Coup Sûr sur votre appareil'}</h1>
       <p>Ouvrez directement les courses, les matchs et les derniers tirages depuis votre écran d’accueil. Le site se met à jour à chaque ouverture en ligne.</p>
       {installed?<Link className="draw-button primary" href="/"><Check size={18}/>Revenir à l’accueil</Link>:
         canInstall?<button className="draw-button primary" disabled={busy} onClick={install}><Download size={18}/>Installer Le Coup Sûr</button>:null}
@@ -78,5 +78,21 @@ export default function AppPage() {
       <p className="text-sm text-slate-400 mt-5">Une connexion est nécessaire pour consulter les tirages et votre compte. L’installation est gratuite.</p>
     </section>}
     <nav className="home-more" aria-label="Accès rapides"><Link href="/amigo">Dernier Amigo <ArrowRight size={16}/></Link><Link href="/keno">Keno du soir <ArrowRight size={16}/></Link><Link href="/turf">Courses <ArrowRight size={16}/></Link></nav>
+    <section className="pub-overview">
+      <h2>Besoin d’aide pour l’installation ?</h2>
+      <details>
+        <summary>Je ne vois pas le bouton Installer</summary>
+        <p>Ouvrez le site dans le navigateur de votre téléphone, en dehors de votre messagerie. Sur iPhone, passez par le menu de partage de Safari. Si l’icône est déjà présente sur l’écran d’accueil, ouvrez-la directement.</p>
+      </details>
+      <details>
+        <summary>Comment retrouver mes grilles sur un autre appareil ?</summary>
+        <p>Reconnectez-vous au même <Link href="/client">compte</Link> pour voir les grilles enregistrées dans votre espace. Les préférences conservées dans le navigateur restent sur l’appareil où vous les avez choisies.</p>
+      </details>
+      <details>
+        <summary>Comment vérifier que le résultat est à jour ?</summary>
+        <p>Vérifiez votre connexion, ouvrez le jeu et comparez la date du tirage à celle de votre ticket. Utilisez le bouton Actualiser sur la page du jeu pour récupérer les résultats publiés.</p>
+      </details>
+      <nav className="pub-links" aria-label="Accès depuis votre appareil"><Link href="/loto" prefetch={false}>Résultats Loto</Link><Link href="/euromillions" prefetch={false}>EuroMillions</Link><Link href="/foot" prefetch={false}>Matchs</Link><Link href="/support">Assistance</Link></nav>
+    </section>
   </div>;
 }

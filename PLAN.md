@@ -24,3 +24,7 @@ Rendre le générateur disponible dès l’ouverture de l’atelier. Proposer le
 ## Espace développeurs du 17 décembre 2026
 
 Permettre de découvrir les données et le modèle par trois essais sans clé puis de les intégrer avec n8n, en conservant les protections du site.
+
+## Accès aux pages publiques le 17 décembre 2026
+
+Afficher les données publiques utiles dès le premier chargement et relier les pages d’aide.

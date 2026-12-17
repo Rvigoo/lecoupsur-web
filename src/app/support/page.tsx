@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import { Mail, Sparkles, CheckCircle2 } from 'lucide-react';
+import Link from 'next/link';
 import TurnstileWidget from '@/components/TurnstileWidget';
 
 const TURNSTILE_SITE_KEY =
@@ -53,10 +54,12 @@ export default function SupportClientPage() {
           <Sparkles className="w-4 h-4" />
           <span>SUPPORT CLIENT IA • LE COUP SÛR</span>
         </div>
-        <h1 className="text-2xl font-black text-white">Contacter le Support</h1>
+        <h1 className="text-2xl font-black text-white">Contacter le support Le Coup Sûr</h1>
         <p className="text-xs text-slate-300">
           Une question sur votre compte ou vos analyses ? Décrivez votre demande ci-dessous.
         </p>
+
+        <p className="pub-hint" id="support-privacy">Précisez la page, votre appareil et l’heure du problème. Ne partagez jamais de mot de passe, de code de connexion, de clé API ou de numéro de carte.</p>
 
         {sentTicket ? (
           <div className="p-4 rounded-2xl bg-cyan-500/15 border border-cyan-400/40 space-y-2 text-xs">
@@ -80,6 +83,8 @@ export default function SupportClientPage() {
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
+            aria-label="Votre adresse e-mail"
+            autoComplete="email"
             placeholder="Votre adresse e-mail"
             className="w-full px-3.5 py-2.5 rounded-xl bg-[#040914] border border-white/15 text-xs text-white"
           />
@@ -88,7 +93,8 @@ export default function SupportClientPage() {
             required
             value={subject}
             onChange={(e) => setSubject(e.target.value)}
-            placeholder="Objet (ex: Facture Stripe, Code Android 6 chiffres, Abonnement)"
+            aria-label="Objet de la demande"
+            placeholder="Objet de la demande"
             className="w-full px-3.5 py-2.5 rounded-xl bg-[#040914] border border-white/15 text-xs text-white"
           />
           <textarea
@@ -96,6 +102,8 @@ export default function SupportClientPage() {
             required
             value={message}
             onChange={(e) => setMessage(e.target.value)}
+            aria-label="Description de la demande"
+            aria-describedby="support-privacy"
             placeholder="Décrivez votre demande…"
             className="w-full px-3.5 py-2.5 rounded-xl bg-[#040914] border border-white/15 text-xs text-white"
           />
@@ -116,6 +124,11 @@ export default function SupportClientPage() {
           </button>
         </form>
       </div>
+      <aside className="pub-overview">
+        <h2>Aide rapide</h2>
+        <p>Pour réinitialiser votre mot de passe, ouvrez <Link href="/client">la connexion</Link> et choisissez « Mot de passe oublié ». Pour installer le site, sélectionnez votre appareil dans le <Link href="/app">guide d’installation</Link>.</p>
+        <nav className="pub-links" aria-label="Assistance"><Link href="/tarifs">Formules VIP</Link><Link href="/developpeurs/n8n">Guide n8n</Link><Link href="/confidentialite">Confidentialité</Link></nav>
+      </aside>
     </div>
   );
 }

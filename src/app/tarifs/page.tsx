@@ -167,7 +167,7 @@ export default function TarifsPage() {
             <span>Tester 3 Mois 100% Gratuitement sur l’App Mobile &amp; l’Espace Client</span>
           </h3>
           <p className="text-xs text-slate-400">
-            Sans carte bancaire : créez votre compte en 10 secondes et téléchargez l’application.
+            Créez un compte pour retrouver votre accès VIP. Vous pouvez aussi installer le site sur votre téléphone.
           </p>
         </div>
         <Link
@@ -178,6 +178,17 @@ export default function TarifsPage() {
           <ArrowRight className="w-4 h-4" aria-hidden="true" />
         </Link>
       </div>
+      <section className="pub-overview">
+        <h2>Quel accès choisir ?</h2>
+        <p>Les résultats du <Link href="/loto" prefetch={false}>Loto</Link>, de l’<Link href="/euromillions" prefetch={false}>EuroMillions</Link> et les <Link href="/foot" prefetch={false}>matchs publiés</Link> sont consultables sans abonnement. Le VIP donne accès aux outils avancés, dont le générateur et les statistiques de l’<Link href="/amigo#analyse" prefetch={false}>espace Amigo</Link>.</p>
+        <details><summary>Les crédits pour n8n sont-ils inclus dans le VIP ?</summary>
+          <p>Les crédits API sont gérés séparément dans votre <Link href="/developpeurs">espace développeur</Link>. Pour découvrir le service, essayez un <Link href="/developpeurs/n8n">exemple n8n sans clé</Link>.</p>
+        </details>
+        <details><summary>Où consulter mon abonnement ?</summary>
+          <p>Ouvrez <Link href="/client">votre compte</Link> avec l’adresse utilisée lors de la souscription. Si un accès manque, indiquez la formule et la date du paiement au support. Gardez vos informations bancaires confidentielles.</p>
+        </details>
+        <nav className="pub-links" aria-label="Informations avant abonnement"><Link href="/cgv">Conditions de vente</Link><Link href="/confidentialite">Confidentialité</Link><Link href="/support">Contacter le support</Link></nav>
+      </section>
     </div>
   );
 }

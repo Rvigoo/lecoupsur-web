@@ -23,3 +23,7 @@ Les 148 sommes de 28 à 175 sont atteignables avec sept numéros distincts. Cont
 ## Espace développeurs du 17 décembre 2026
 
 Contrôle de 21 pages, des exemples et de la navigation jusqu’à 320 pixels. Les exemples n8n sont téléchargeables depuis le site.
+
+## Accès aux pages publiques le 17 décembre 2026
+
+Vérification du HTML initial et du sitemap, contrôles sur téléphone et ordinateur.

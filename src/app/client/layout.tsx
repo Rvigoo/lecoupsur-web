@@ -3,9 +3,8 @@ import { buildRouteMetadata } from '@/lib/seo';
 
 export const metadata = buildRouteMetadata({
   path: '/client',
-  title: 'Espace Client & Compte VIP',
-  description:
-    'Accédez à votre espace client Le Coup Sûr pour gérer votre abonnement VIP, votre profil et vos accès.',
+  title: 'Mon espace client, connexion et préférences',
+  description: 'Connectez-vous pour retrouver vos grilles enregistrées, personnaliser votre affichage et consulter vos droits VIP. Accédez aussi à la récupération de compte.',
 });
 
 export default function ClientLayout({ children }: { children: ReactNode }) {

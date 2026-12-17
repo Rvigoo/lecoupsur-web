@@ -377,14 +377,6 @@ export default function ClientPortalPage() {
     setProfile(null);
   };
 
-  if (checkingSession) {
-    return (
-      <div className="max-w-4xl mx-auto px-4 py-20 text-center text-sm text-slate-400">
-        Connexion sécurisée en cours…
-      </div>
-    );
-  }
-
   if (!profile) {
     const passScore =
       (password.length >= 6 ? 1 : 0) +
@@ -402,19 +394,17 @@ export default function ClientPortalPage() {
                 <span>3 Mois VIP Offerts</span>
               </span>
               <h2 className="text-2xl sm:text-3xl font-black text-white leading-tight">
-                Votre Espace Client Le Coup Sûr
+                Votre compte Le Coup Sûr
               </h2>
               <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                Un seul compte sécurisé pour débloquer vos pronostics IA sur le Web et synchroniser votre code VIP sur l’Application Mobile Android.
+                Retrouvez les grilles que vous avez enregistrées, consultez vos droits VIP et personnalisez l’affichage de votre profil sur cet appareil.
               </p>
 
               <ul className="space-y-3 pt-2 text-xs text-slate-200">
                 {[
-                  'Turf PMU Quinté+ & Réunions R1–R5 + Cartes PNG HD',
-                  'Football H2H, Scores Exacts & Value Bets en direct',
-                  'Loto Foot 7–15, Loto FDJ, EuroMillions & Keno',
-                  'Code d’activation Android 6 chiffres généré en 1 clic',
-                  'Sans engagement • Paiement Stripe & Support 7j/7',
+                  'Suivez vos grilles de loterie et vos sélections sportives.',
+                  'Consultez votre abonnement et vos accès.',
+                  'Changez le fond du site ou effacez vos préférences sur cet appareil.',
                 ].map((item) => (
                   <li key={item} className="flex items-start gap-2.5">
                     <CheckCircle2 className="w-4 h-4 text-cyan-400 shrink-0 mt-0.5" aria-hidden="true" />
@@ -422,6 +412,11 @@ export default function ClientPortalPage() {
                   </li>
                 ))}
               </ul>
+              <p className="pub-hint">Pour utiliser n8n, connectez-vous puis ouvrez <Link href="/developpeurs" prefetch={false}>votre espace développeur</Link> pour gérer votre clé.</p>
+              <nav className="pub-links" aria-label="Aide au compte">
+                <Link href="/support" prefetch={false}>Aide à la connexion</Link>
+                <Link href="/confidentialite" prefetch={false}>Confidentialité</Link>
+              </nav>
             </div>
 
             <div className="pt-4 border-t border-white/10 flex items-center justify-between text-[11px] text-slate-400">
@@ -436,10 +431,12 @@ export default function ClientPortalPage() {
 
           {/* COLONNE DROITE : FORMULAIRE AUTH */}
           <motion.div
-            initial={{ opacity: 0, y: 10 }}
+            initial={false}
+            aria-busy={checkingSession}
+            inert={checkingSession}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.25, ease: 'easeOut' }}
-            className="lg:col-span-7 w-full rounded-3xl bg-[#09111f]/95 backdrop-blur-xl border border-white/10 shadow-[0_20px_60px_rgba(0,0,0,0.6)] p-5 sm:p-7 space-y-4 flex flex-col justify-center"
+            className="order-first lg:order-last lg:col-span-7 w-full rounded-3xl bg-[#09111f]/95 backdrop-blur-xl border border-white/10 shadow-[0_20px_60px_rgba(0,0,0,0.6)] p-5 sm:p-7 space-y-4 flex flex-col justify-center"
           >
           {/* Logo + En-tête compact */}
           <div className="flex items-center gap-3">
@@ -456,18 +453,19 @@ export default function ClientPortalPage() {
                   ? 'Mot de passe oublié'
                   : mode === 'register'
                   ? 'Créer votre compte'
-                  : 'Connexion'}
+                  : 'Connexion à mon espace'}
               </h1>
               <p className="text-[11px] sm:text-xs text-slate-400 truncate">
                 {mode === 'forgot'
                   ? 'Code à usage unique par e-mail'
                   : mode === 'register'
                   ? '3 mois VIP offerts Web & App Mobile'
-                  : 'Accès espace VIP, grilles & pronostics'}
+                  : checkingSession ? 'Vérification de la session…' : 'Mes grilles, mon profil et mes accès'}
               </p>
             </div>
           </div>
 
+          <noscript>Activez JavaScript pour vous connecter à votre compte.</noscript>
           {/* Onglets Inscription / Connexion */}
           <div className="grid grid-cols-2 p-1 rounded-2xl bg-[#050a14] border border-white/10">
             <button

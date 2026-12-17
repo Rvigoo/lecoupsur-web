@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
+import { usePublished } from '@/components/PublishedOverview';
 import { LotteryNav } from './LotteryNav';
 import {
   CheckCircle2,
@@ -71,7 +72,7 @@ export function LotteryOfficialResultHero({
   isSubscribed = false,
   isAuthenticated = false,
   daysRemaining = 0,
-  latestDraw,
+  latestDraw: incoming,
   recentDraws = [],
   onTestDrawInScanner,
 }: LotteryOfficialResultHeroProps) {
@@ -83,6 +84,10 @@ export function LotteryOfficialResultHero({
   const isKeno = game === 'KENO';
   const isAmigo = game === 'AMIGO';
 
+  const published = usePublished();
+  const snapshot = (isLoto && published?.source === 'loto') || (isEm && published?.source === 'euromillions') ? published : null;
+  const latestDraw: LotteryOfficialResultHeroProps['latestDraw'] = incoming?.numbers?.length ? incoming : snapshot?.draw ?? incoming;
+  const archiveSize = totalDraws || snapshot?.count || 0;
   const nums = (latestDraw?.numbers || []).map(Number);
   const yellowNums = (latestDraw?.yellowNumbers || []).map(Number);
   const stars = (latestDraw?.stars || []).map(Number);
@@ -139,7 +144,7 @@ export function LotteryOfficialResultHero({
                   { id: '3m', label: '3 Mois' },
                   { id: '6m', label: '6 Mois' },
                   { id: '1y', label: '1 An' },
-                  { id: 'all', label: `Tout (${totalDraws.toLocaleString('fr-FR')})` },
+                  { id: 'all', label: archiveSize ? 'Tout (' + archiveSize.toLocaleString('fr-FR') + ')' : 'Tout' },
                 ] as Array<{ id: LotteryPeriod; label: string }>
               ).map((opt) => (
                 <button
@@ -188,6 +193,12 @@ export function LotteryOfficialResultHero({
       </div>
 
       {/* CARTE PRINCIPALE EN HAUT : DERNIER RÉSULTAT OFFICIEL CERTIFIÉ FDJ */}
+      {(isLoto || isEm) && <header className="pub-lead">
+        <h1>{isLoto ? 'Résultats du Loto FDJ' : 'Résultats EuroMillions'}</h1>
+        <p>{isLoto
+          ? 'Vérifiez les cinq numéros et le numéro Chance de votre grille. Choisissez une période pour retrouver les tirages précédents.'
+          : 'Comparez les cinq numéros de votre grille, puis les deux étoiles. Chaque tirage est classé par date dans l’historique.'}</p>
+      </header>}
       {nums.length ? <section
         aria-label="Dernier résultat officiel"
         className={`relative overflow-hidden rounded-3xl border-2 bg-gradient-to-br ${accentBg} ${accentBorder} p-5 sm:p-7`}
@@ -532,7 +543,7 @@ export function LotteryOfficialResultHero({
             <span>
               Historique{' '}
               <strong className="text-slate-200">
-                {(periodDraws || totalDraws).toLocaleString('fr-FR')} tirages officiels
+                {(periodDraws || archiveSize) ? (periodDraws || archiveSize).toLocaleString('fr-FR') : ''} tirages officiels
               </strong>{' '}
               
             </span>
