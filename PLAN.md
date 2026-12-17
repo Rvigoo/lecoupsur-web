@@ -12,3 +12,7 @@ Mettre les conditions de réutilisation à disposition, séparer la présentatio
 ## Sources des rubriques du site
 
 Maintenir un accès direct aux sources de chaque rubrique et documenter les services à raccorder pour exploiter le site.
+
+## Accueil et Amigo du 17 décembre 2026
+
+Animer la ligne droite du Quinté et les huit accès de l’accueil. Donner à Amigo une recherche par couleur, un comparateur et une lecture descriptive du profil des sept bleus.

@@ -1,9 +1,10 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowRight, ArrowUpRight, BarChart3, CalendarDays, ChevronRight, Crown, Dices, Goal, MessagesSquare, Smartphone } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, BarChart3, CalendarDays, ChevronRight, Crown, Smartphone } from 'lucide-react';
+import { FinishLine, GameScene, useStage } from '@/components/StageVisuals';
 import LatestYouTubeVideos from '@/components/LatestYouTubeVideos';
 import { HomeFreeAdDrawMiniSection } from '@/components/loterie/HomeFreeAdDrawMiniSection';
 import { AmigoNumbers, type AmigoResult } from '@/components/loterie/AmigoHistory';
@@ -11,15 +12,18 @@ import { getSupabaseBrowser } from '@/lib/supabase/client';
 
 type Race = {id:string;hippo:string;title:string;startTime:string;distance:string;isQuinte:boolean;runnersCount:number};
 const quickLinks = [
-  ['/foot','Football','Matchs et confrontations',Goal],
-  ['/lotofoot','Loto Foot','Composition de grilles',Dices],
-  ['/live','Salon en direct','Analyses et échanges',MessagesSquare],
+  ['/foot','Football','Matchs et confrontations', 'foot'],
+  ['/lotofoot','Loto Foot','Composition de grilles', 'lotofoot'],
+  ['/live','Salon en direct','Analyses et échanges', 'live'],
+  ['/arene','Arène','Jouer et comparer ses tickets','arene'],
 ] as const;
-const gameLinks = [['/loto','Loto'],['/euromillions','EuroMillions'],['/keno','Keno'],['/amigo','Amigo']] as const;
+const gameLinks = [['/loto','Loto','loto'],['/euromillions','EuroMillions','euromillions'],['/keno','Keno','keno'],['/amigo','Amigo','amigo']] as const;
 const when=(date:Date)=>date.toLocaleDateString('fr-FR',{timeZone:'Europe/Paris',day:'2-digit',month:'2-digit',year:'numeric'});
 const label=(v:string)=>v.trim().toLocaleLowerCase('fr-FR').replace(/(^|[- ])\p{L}/gu,c=>c.toLocaleUpperCase('fr-FR'));
 
 export default function Home(){
+  const stage=useRef<HTMLDivElement>(null);
+  const motion=useStage(stage);
   const [race,setRace]=useState<Race|null>(null);
   const [date,setDate]=useState('');
   const [latest,setLatest]=useState<AmigoResult|null>(null);
@@ -63,8 +67,8 @@ export default function Home(){
     document.addEventListener('visibilitychange',update);
     return ()=>{controller.abort();clearInterval(timer);document.removeEventListener('visibilitychange',update)};
   },[]);
-  return <div className="portal">
-    <section className="main-race" aria-labelledby="main-race-title">
+  return <div ref={stage} className="portal" data-paused={motion.paused||undefined} data-quiet={motion.quiet||undefined}>
+    <section data-stage="" className="main-race" aria-labelledby="main-race-title">
       <Image className="race-photo" src="/images/ligne-droite.webp" alt="" fill sizes="(max-width: 1280px) 100vw, 1240px" priority/>
       <div className="race-content">
         <p className="race-day"><CalendarDays size={16}/> {date || 'Programme des courses'}</p>
@@ -78,24 +82,28 @@ export default function Home(){
           <Link className="race-link" href={logged?'/live':'/client'}>{logged?'Salon en direct':'Créer mon compte'}<ArrowUpRight size={16}/></Link>
         </div>
       </div>
+      <FinishLine {...motion}/>
     </section>
     <div className="home-featured">
       <section className="draw-card home-draw">
         <div className="home-draw-heading">
           <h2 className="draw-heading">Dernier tirage Amigo</h2>
-          <Link href="/amigo" className="text-sm text-teal-200 inline-flex gap-1 items-center font-bold">Historique <ChevronRight size={16}/></Link>
+          <div className="flex flex-wrap gap-3 text-sm text-teal-200 font-bold">
+            <Link href="/amigo">Historique</Link>
+            <Link href="/amigo#analyse" className="inline-flex gap-1 items-center">Analyse IA <ChevronRight size={16}/></Link>
+          </div>
         </div>
         {latest?<><p className="text-sm text-slate-300 mt-2">N° {latest.rankLabel} · {latest.dateLabel} · {latest.time}</p>
-          <AmigoNumbers draw={latest}/></>:<p className="text-slate-400 py-8">{failed?'Résultat momentanément indisponible.':'Chargement du résultat…'}</p>}
+          <div className="lcs-latest" key={latest.id}><AmigoNumbers draw={latest}/></div></>:<p className="text-slate-400 py-8">{failed?'Résultat momentanément indisponible.':'Chargement du résultat…'}</p>}
         {failed && latest && <p className="text-sm text-amber-200">Dernier résultat disponible, mise à jour en attente.</p>}
-        <nav className="home-games" aria-label="Résultats de loterie">
-          {gameLinks.map(([href,title])=><Link key={href} href={href}>{title}<ArrowUpRight size={14}/></Link>)}
+        <nav data-stage="" className="home-games" aria-label="Résultats de loterie">
+          {gameLinks.map(([href,title,scene])=><Link key={href} href={href}><GameScene name={scene}/>{title}<ArrowUpRight className="lcs-corner" size={13} aria-hidden/></Link>)}
         </nav>
       </section>
-      <section className="draw-card home-quick">
+      <section data-stage="" className="draw-card home-quick">
         <h2 className="draw-heading">À suivre aussi</h2>
-        {quickLinks.map(([href,title,sub,Icon])=>
-          <Link key={href} href={href}><span><Icon size={21}/></span><div><h3>{title}</h3><p>{sub}</p></div><ChevronRight size={18}/></Link>)}
+        {quickLinks.map(([href,title,sub,scene])=>
+          <Link key={href} href={href}><span><GameScene name={scene}/></span><div><h3>{title}</h3><p>{sub}</p></div><ChevronRight size={18}/></Link>)}
       </section>
     </div>
     <HomeFreeAdDrawMiniSection/>

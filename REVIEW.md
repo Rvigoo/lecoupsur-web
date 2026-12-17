@@ -9,3 +9,7 @@ Les droits réservés concernent les créations protégées du site, sous réser
 ## Sources des rubriques du site
 
 Les traitements serveur et les éléments réservés à l’administration sont hors du périmètre de l’interface. Les pages de sport signalent les données absentes. La présentation du projet ne contient aucune donnée de compte.
+
+## Accueil et Amigo du 17 décembre 2026
+
+L’analyse reste dans le navigateur. Les profils sont descriptifs, le tirage d’exemple est écarté et aucun taux de réussite n’est annoncé. La livraison du dépôt est limitée à l’interface et aux ressources graphiques.

@@ -68,3 +68,7 @@ Certaines analyses et statistiques nécessitent un accès VIP. Les grilles gratu
 Jeux d’argent réservés aux personnes majeures. Les simulations et les résultats passés ne garantissent aucun gain.
 
 © 2026 Le Coup Sûr · Tous droits réservés. [Conditions de réutilisation](./LICENSE).
+
+## [Atelier Amigo](https://lecoupsur.com/amigo#analyse)
+
+Recherchez vos numéros par couleur, comparez deux grilles à 2 € par tirage et explorez les profils de tirages proches. L’analyse se fait dans le navigateur. Les tirages passés ne prédisent aucun gain.

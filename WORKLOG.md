@@ -9,3 +9,7 @@ Ajout du lien GitHub au pied de page et des conditions de réutilisation. La gri
 ## Sources des rubriques du site
 
 Documentation des 18 pages publiques et membres, du football multisports, des courses et du Loto Foot. Adaptation de l’interface au démarrage sans configuration de compte. Retrait du nombre de courses et de la grille Loto Foot fictifs en cas de flux absent.
+
+## Accueil et Amigo du 17 décembre 2026
+
+Ajout d’une bande SVG originale de douze poses et de huit scènes vectorielles. Les animations respectent les préférences de mouvement réduit et s’arrêtent hors écran. Ajout des fenêtres de 5, 15, 30 et 60 minutes et de trois outils dans Amigo.

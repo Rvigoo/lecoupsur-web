@@ -11,3 +11,7 @@ Le parcours sans compte a délivré cinq grilles après annonce. La sixième dem
 ## Sources des rubriques du site
 
 Le 16 décembre 2026, une installation propre avec npm ci, la génération des types, le contrôle TypeScript et la compilation Next.js ont réussi dans un déploiement isolé sans les cinq paramètres publics de connexion, de formulaire et de publicité. Les 18 routes de la version en ligne ont répondu avec le statut HTTP 200. Ces contrôles ne couvrent pas les transactions des membres.
+
+## Accueil et Amigo du 17 décembre 2026
+
+Compilation de la version web, contrôle en portrait à 320 et 390 pixels, parcours du profil, recherche par couleur, comparaison, simulation à 2 € et panneau VIP. Vérification du regroupement sur soixante fenêtres de tirages. La copie du dépôt conserve son visuel WebP.

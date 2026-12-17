@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useCallback, useEffect, useRef, useMemo } from 'react';
+import dynamic from 'next/dynamic';
 import { ArrowUpRight, Check, Copy, Pause, Play, RefreshCw, ScanSearch } from 'lucide-react';
 import { LotteryNav } from '@/components/loterie/LotteryNav';
 import { AmigoNumbers, AmigoHistory, type AmigoResult } from '@/components/loterie/AmigoHistory';
@@ -8,9 +9,10 @@ import { AmigoSimulation, type SimChoice } from '@/components/loterie/AmigoSimul
 import { AmigoStats, AmigoBoard, authHeaders, type AmigoAnalytics } from '@/components/loterie/AmigoTools';
 import { AMIGO_PAYOUTS, validNumbers, windowDraws, amigoPeriods, type AmigoPeriod } from '@/lib/amigoSimulation';
 
+const AmigoLab=dynamic(()=>import('@/components/loterie/AmigoLab'),{loading:()=> <p role="status" className="draw-card">Ouverture de l’atelier…</p>});
 type ResponseData = {draws:AmigoResult[];asOf:number;healthy:boolean;partial:boolean;period:AmigoPeriod;
   isSubscribed:boolean;isAuthenticated:boolean;analytics:AmigoAnalytics|null};
-const sections=[['history','Historique'],['board','Ma grille'],['stats','Stats VIP']] as const;
+const sections=[['history','Historique'],['board','Ma grille'],['analyse','Analyse IA'],['stats','Stats VIP']] as const;
 
 export default function AmigoPage(){
   const [chosen,setChosen]=useState<number[]>([]);
@@ -23,29 +25,68 @@ export default function AmigoPage(){
   const [copy,setCopy]=useState('');
   const [report,setReport]=useState<{choice:SimChoice;data:ResponseData}|null>(null);
   const seq=useRef(0);
+  const snapshots=useRef<ResponseData|null>(null);
+  const controller=useRef<AbortController|null>(null);
+  const lastFull=useRef(0);
+  useEffect(()=>{
+    function openHash(){
+      if(window.location.hash==='#analyse'){
+        setTab('analyse');
+        requestAnimationFrame(()=>document.getElementById('analyse')?.scrollIntoView({block:'start'}));
+      }
+    }
+    openHash();window.addEventListener('hashchange',openHash);
+    return ()=>window.removeEventListener('hashchange',openHash);
+  },[]);
+  const chooseTab=(key:typeof sections[number][0])=>{
+    setTab(key);
+    if(key==='analyse'||location.hash==='#analyse'){
+      history.replaceState(history.state,'',location.pathname+location.search+(key==='analyse'?'#analyse':''));
+    }
+  };
 
-  const refresh=useCallback(async()=>{
+  const load=useCallback(async(light=false)=>{
+    if(light&&controller.current)return;
+    controller.current?.abort();
+    const req=new AbortController();
+    controller.current=req;
     const id=++seq.current;
-    setBusy(true);
+    const timeout=setTimeout(()=>req.abort(),16000);
+    if(!light)setBusy(true);
     try{
-      const res=await fetch('/api/amigo?history=full&period='+period,{headers:await authHeaders(),cache:'no-store'});
+      const current=snapshots.current;
+      if(light && current && !current.isAuthenticated && current.period===period && Date.now()-lastFull.current<275000){
+        const r=await fetch('/api/amigo?summary=1',{cache:'no-store',signal:req.signal});
+        const d=await r.json();
+        if(id!==seq.current)return;
+        if(r.ok&&d?.success&&d.latestDraw?.id===current.draws[0]?.id&&
+          Number.isFinite(d.asOf)&&d.asOf>=current.asOf&&d.healthy===current.healthy){
+          const next={...current,asOf:d.asOf};
+          snapshots.current=next;
+          setData(next);setError(false);return;
+        }
+      }
+      const res=await fetch('/api/amigo?history=full&period='+period,{headers:await authHeaders(),cache:'no-store',signal:req.signal});
       const json=await res.json();
-      if(!res.ok||!json?.success||!json.draws?.length) throw Error();
-      if(seq.current===id){setData(json);setError(false)}
+      if(!res.ok||!json?.success||!json.draws?.length||!Number.isFinite(json.asOf))throw Error();
+      if(seq.current===id){
+        snapshots.current=json;lastFull.current=Date.now();setData(json);setError(false);
+      }
     }catch{if(seq.current===id)setError(true)}
-    finally{if(seq.current===id)setBusy(false)}
+    finally{clearTimeout(timeout);if(seq.current===id){controller.current=null;setBusy(false)}}
   },[period]);
+  const refresh=useCallback(()=>{void load(false)},[load]);
   useEffect(()=>{
     refresh();
-    return ()=>{seq.current++};
+    return ()=>{seq.current++;controller.current?.abort();controller.current=null};
   },[refresh]);
   useEffect(()=>{
-    if(!active)return;
-    const update=()=>{if(!document.hidden&&!report)refresh()};
+    if(!active||report)return;
+    const update=()=>{if(!document.hidden)void load(true)};
     const timer=setInterval(update,30000);
     document.addEventListener('visibilitychange',update);
     return ()=>{clearInterval(timer);document.removeEventListener('visibilitychange',update)};
-  },[active,refresh,report]);
+  },[active,load,report]);
   const draws=useMemo(()=>data?windowDraws(data.draws,period,data.asOf):[],[data,period]);
   useEffect(()=>{
     if(!data || !location.hash.startsWith('#grille='))return;
@@ -54,6 +95,7 @@ export default function AmigoPage(){
     history.replaceState(history.state,'',location.pathname+location.search);
   },[data]);
   const latest=data?.draws[0];
+  const elapsed=data&&latest?Math.max(0,Math.floor((data.asOf-latest.timestamp)/60000)):null;
   const onTest=(choice:SimChoice)=>{if(!choice.origin)setChosen(choice.numbers);if(data)setReport({choice,data})};
   const fromDraw=(origin:AmigoResult)=>onTest({origin,numbers:origin.blueBalls});
   async function copyDraw(){
@@ -78,22 +120,29 @@ export default function AmigoPage(){
           <button type="button" className="draw-button" aria-label={active?'Suspendre les actualisations':'Activer les actualisations'} onClick={()=>{if(!active)refresh();setActive(v=>!v)}}>{active?<Pause size={17}/>:<Play size={17}/>}</button>
         </div>
       </div>
-      {latest?<div className="amigo-result">
+      {latest?<div className="amigo-result lcs-latest" key={latest.id}>
         <AmigoNumbers draw={latest}/>
         <div className="flex gap-2 items-center flex-wrap">
           <button type="button" className="draw-button primary" onClick={()=>fromDraw(latest)}><ScanSearch size={18}/> Simuler à 2 €</button>
           <button type="button" className="draw-button" onClick={copyDraw}>{copy==='Copié'?<Check size={16}/>:<Copy size={16}/>}{copy||'Copier'}</button>
         </div>
       </div>:<p className="py-5 text-sm" role="status">{busy?'Chargement des tirages FDJ…':'Résultats momentanément indisponibles.'}</p>}
-      <div className="flex flex-wrap gap-2 justify-between text-xs items-center text-slate-400 pt-4 border-t border-white/10">
+      <div className="amigo-cadence">
+        <span><i aria-hidden className={error||!active||!data?.healthy||elapsed===null||elapsed>=10?'waiting':''}/>
+          {elapsed===null?'Vérification en cours':elapsed===0?'Dernier tirage il y a moins d’une minute':'Dernier tirage il y a '+elapsed+' min'}
+          {(!active||error||!data?.healthy)&&elapsed!==null?' au dernier relevé':''}
+        </span>
+        <span>Cadence habituelle de 5 min</span>
+      </div>
+      <div className="flex flex-wrap gap-2 justify-between text-xs items-center text-slate-400 pt-3 border-t border-white/10">
         <span role="status">{error||data&&!data.healthy?'Actualisation indisponible · vérifiez la date':!active?'Actualisation suspendue':data?'Actualisé à '+new Date(data.asOf).toLocaleTimeString('fr-FR',{timeZone:'Europe/Paris',hour:'2-digit',minute:'2-digit'})+' · heure de Paris':'Actualisation en cours'}</span>
         <a className="inline-flex items-center gap-1 text-cyan-200 hover:underline" target="_blank" rel="noopener noreferrer" href="https://www.fdj.fr/jeux-de-tirage/amigo/resultats">Source FDJ <ArrowUpRight size={14}/></a>
       </div>
       {data?.partial && <p role="status" className="text-sm text-amber-200 pt-3">Historique partiel. Seuls les tirages disponibles sont comptés.</p>}
     </section>
-    <div className="amigo-controls">
+    <div className="amigo-controls" id="analyse">
       <div className="view-tabs" role="group" aria-label="Outils Amigo">
-        {sections.map(([key,label])=><button type="button" key={key} aria-pressed={tab===key} onClick={()=>setTab(key)}>{label}</button>)}
+        {sections.map(([key,label])=><button type="button" key={key} aria-pressed={tab===key} onClick={()=>chooseTab(key)}>{label}</button>)}
       </div>
       <select aria-label="Période de l’historique" value={period} onChange={e=>setPeriod(e.target.value as AmigoPeriod)}>
         {amigoPeriods.map(([id,label])=><option key={id} value={id}>{id==='24h'?'Dernières 24 h':id==='48h'?'Dernières 48 h':label}</option>)}
@@ -103,6 +152,7 @@ export default function AmigoPage(){
       <AmigoHistory period={period} chosen={chosen} setChosen={setChosen} draws={draws} loading={busy} onTest={fromDraw} onRetry={refresh}/>
     </div>
     <div hidden={tab!=='board'}><AmigoBoard grid={chosen} setGrid={setChosen} vip={!!data?.isSubscribed} period={period} onTest={onTest}/></div>
+    {tab==='analyse' && (data?<AmigoLab draws={draws} chosen={chosen} setChosen={setChosen} onTest={onTest} selectPeriod={()=>setPeriod('100')}/>:<p className="draw-card" role="status">{busy?'Chargement des tirages…':'Historique indisponible. Actualisez les résultats.'}</p>)}
     {tab==='stats' && <AmigoStats vip={!!data?.isSubscribed} logged={!!data?.isAuthenticated} stats={data?.period===period?data.analytics:null}/>}
     <details className="draw-card">
       <summary className="font-bold cursor-pointer">Barème des gains pour 2 €</summary>

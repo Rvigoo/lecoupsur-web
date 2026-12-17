@@ -42,7 +42,7 @@ export function simulateAmigo<T extends Draw>(numbers: number[], draws: T[], ori
 
 export const amigoPeriods = [
   ['24h','24 h'], ['48h','48 h'], ['100','100 tirages'], ['20','20 tirages'],
-  ['50','50 tirages'], ['250','250 tirages'], ['today',"Aujourd’hui"], ['all','Tout le lot chargé'],
+  ['50','50 tirages'], ['5m','5 min'], ['15m','15 min'], ['30m','30 min'], ['60m','60 min'], ['250','250 tirages'], ['today',"Aujourd’hui"], ['all','Tout le lot chargé'],
 ] as const;
 export type AmigoPeriod = (typeof amigoPeriods)[number][0];
 
@@ -51,6 +51,10 @@ export function windowDraws<T extends { timestamp: number; isoDate: string }>(so
   if(period==='today') {
     const date=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Paris', year:'numeric', month:'2-digit', day:'2-digit'}).format(asOf);
     return source.filter(d=>d.isoDate===date);
+  }
+  if(period==='5m'||period==='15m'||period==='30m'||period==='60m'){
+    const from=asOf-Number.parseInt(period,10)*60000;
+    return source.filter(d=>d.timestamp>from&&d.timestamp<=asOf);
   }
   if(period==='24h'||period==='48h'){
     const from = asOf - (period==='24h' ? 24 : 48) * 3600000;

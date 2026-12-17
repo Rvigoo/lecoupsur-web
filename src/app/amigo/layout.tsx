@@ -5,7 +5,7 @@ export const metadata = buildRouteMetadata({
   path: '/amigo',
   title: 'Amigo FDJ en direct – Historique et simulation à 2 €',
   description:
-    'Retrouvez les derniers tirages Amigo et simulez votre grille à 2 € sur 24 h, 48 h ou 100 tirages. Consultez chaque gain et le bilan net.',
+    'Résultats Amigo, historique par minute et par jour. Comparez deux grilles à 2 €, recherchez vos numéros par couleur et explorez les profils de tirages avec l’IA.',
 });
 
 export default function AmigoLayout({ children }: { children: ReactNode }) {
