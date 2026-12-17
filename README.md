@@ -72,3 +72,7 @@ Jeux d’argent réservés aux personnes majeures. Les simulations et les résul
 ## [Atelier Amigo](https://lecoupsur.com/amigo#analyse)
 
 Créez une grille avec une somme exacte ou une fourchette, recherchez vos numéros par couleur, comparez deux grilles à 2 € par tirage et explorez les profils de tirages proches. La génération est traitée par le site et la comparaison se fait dans le navigateur. Les tirages passés ne prédisent aucun gain.
+
+## Documentation et n8n
+
+Les [exemples n8n](https://lecoupsur.com/developpeurs/n8n), le [guide MCP](https://lecoupsur.com/developpeurs/mcp) et la [console développeurs](https://lecoupsur.com/developpeurs) sont disponibles sur le site. Cette copie de l’interface dépend des services hébergés pour les actions serveur. Utilisez les liens du site pour télécharger les exemples.

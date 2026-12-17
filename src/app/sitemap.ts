@@ -1,3 +1,5 @@
+import { operations } from '@/lib/developerCatalog';
+import { comparisons } from '@/lib/developerComparisons';
 import type { MetadataRoute } from 'next';
 
 const BASE_URL = 'https://lecoupsur.com';
@@ -5,7 +7,9 @@ const BASE_URL = 'https://lecoupsur.com';
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
 
+  const docs=['','/n8n','/mcp','/comparatifs',...operations.map(op=>'/'+op.id),...comparisons.map(c=>'/comparatifs/'+c.slug)];
   return [
+    ...docs.map(path=>({url:BASE_URL+'/developpeurs'+path,lastModified:new Date('2026-12-17T09:30:00Z'),changeFrequency:'monthly' as const,priority:path?0.7:0.85})),
     { url: `${BASE_URL}/`, lastModified: now, changeFrequency: 'hourly', priority: 1.0 },
     { url: `${BASE_URL}/turf`, lastModified: now, changeFrequency: 'hourly', priority: 0.95 },
     { url: `${BASE_URL}/foot`, lastModified: now, changeFrequency: 'hourly', priority: 0.95 },

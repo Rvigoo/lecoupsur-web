@@ -139,6 +139,12 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/developpeurs" className="hover:text-cyan-300 transition-colors flex items-center gap-2">
+                  <span className="text-cyan-400" aria-hidden="true">{'{}'}</span>
+                  <span>API, MCP et n8n</span>
+                </Link>
+              </li>
+              <li>
                 <Link href="/support" className="hover:text-cyan-300 transition-colors flex items-center gap-2">
                   <LifeBuoy className="w-3.5 h-3.5 text-cyan-400 shrink-0" aria-hidden="true" />
                   <span>Support &amp; Assistance</span>

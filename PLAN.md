@@ -20,3 +20,7 @@ Animer la ligne droite du Quinté et les huit accès de l’accueil. Donner à A
 ## Génération par somme du 17 décembre 2026
 
 Rendre le générateur disponible dès l’ouverture de l’atelier. Proposer le choix de la somme des sept numéros et une analyse de chaque grille. Adapter les fonds et les préférences par profil.
+
+## Espace développeurs du 17 décembre 2026
+
+Permettre de découvrir les données et le modèle par trois essais sans clé puis de les intégrer avec n8n, en conservant les protections du site.

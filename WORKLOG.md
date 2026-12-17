@@ -17,3 +17,7 @@ Ajout d’une bande SVG originale de douze poses et de huit scènes vectorielles
 ## Génération par somme du 17 décembre 2026
 
 Ajout de la sélection automatique, de la somme cible et de la plage inclusive, avec graphique des sommes et raccourci vers le profil de chaque grille. Quatre méthodes VIP et réglages par profil avec conservation facultative de la sélection.
+
+## Espace développeurs du 17 décembre 2026
+
+Ajout de l’interface développeurs, des guides n8n et MCP, des fiches de référence, des comparatifs et des liens de navigation.

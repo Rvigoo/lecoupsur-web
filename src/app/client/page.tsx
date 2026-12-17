@@ -1101,6 +1101,7 @@ export default function ClientPortalPage() {
               </button>
             </div>
             <ProfileAppearance/>
+            <a href="/developpeurs#cle" className="account-api-link">Ma clé API et mes crédits <span aria-hidden="true">→</span></a>
           </div>
 
           <div className="spotlight-card rounded-3xl p-6 space-y-4 border border-cyan-500/25">

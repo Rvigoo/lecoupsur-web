@@ -19,3 +19,7 @@ Compilation de la version web, contrôle en portrait à 320 et 390 pixels, parco
 ## Génération par somme du 17 décembre 2026
 
 Les 148 sommes de 28 à 175 sont atteignables avec sept numéros distincts. Contrôle du compteur partagé, de la mise à 2 euros et des erreurs de saisie. Isolation du cache entre deux profils simulés et le mode visiteur.
+
+## Espace développeurs du 17 décembre 2026
+
+Contrôle de 21 pages, des exemples et de la navigation jusqu’à 320 pixels. Les exemples n8n sont téléchargeables depuis le site.

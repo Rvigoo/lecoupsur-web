@@ -7,6 +7,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import {
   Dices,
+  CodeXml,
   Trophy,
   Crown,
   User,
@@ -58,6 +59,7 @@ export default function Navbar() {
     { href: '/foot', label: 'Foot', icon: Trophy },
     { href: '/turf', label: 'Turf PMU', icon: Award },
     { href: '/loto', label: 'Loterie', icon: Dices },
+    { href: '/developpeurs', label: 'API', icon: CodeXml },
     { href: '/tarifs', label: 'Tarifs', icon: Crown },
   ];
 

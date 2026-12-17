@@ -17,3 +17,7 @@ L’analyse reste dans le navigateur. Les profils sont descriptifs, le tirage d�
 ## Génération par somme du 17 décembre 2026
 
 Les visiteurs disposent du quota commun. La personnalisation par favoris et exclusions reste liée aux droits confirmés par le serveur. Seuls les composants et les fonctions de présentation sont distribués dans cette copie.
+
+## Espace développeurs du 17 décembre 2026
+
+Cette copie privée distribue uniquement la présentation. Le traitement, les routes, les identifiants, les fichiers de configuration et les données de compte restent hors du dépôt.
