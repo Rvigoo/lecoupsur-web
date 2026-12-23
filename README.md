@@ -76,3 +76,11 @@ Créez une grille avec une somme exacte ou une fourchette, recherchez vos numér
 ## Documentation et n8n
 
 Les [exemples n8n](https://lecoupsur.com/developpeurs/n8n), le [guide MCP](https://lecoupsur.com/developpeurs/mcp) et la [console développeurs](https://lecoupsur.com/developpeurs) sont disponibles sur le site. Cette copie de l’interface dépend des services hébergés pour les actions serveur. Utilisez les liens du site pour télécharger les exemples.
+
+---
+
+## Auteur & Chaîne YouTube
+
+- **Auteur / Mainteneur :** **علاء الدين دندن**
+- **YouTube :** [@علاء_الدين_دندن](https://www.youtube.com/@%D8%B9%D9%84%D8%A7%D8%A1_%D8%A7%D9%84%D8%AF%D9%8A%D9%86_%D8%AF%D9%86%D8%AF%D9%86)
+- **GitHub :** [علاء الدين دندن](https://github.com/Rvigoo)
